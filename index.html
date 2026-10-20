@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClassPulse — Real-Time Classroom Engagement & Learning Analytics</title>
+  <meta name="description" content="University classroom engagement, verified attendance, live polls, and analytics platform. B.Tech Computer Science semester project.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon">CP</div>
+        <span class="brand-text">ClassPulse</span>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#syllabus">Syllabus Mapping</a></li>
+          <li><a href="#demo">Viva Demo Accounts</a></li>
+          <li><span id="db-status-badge" class="badge badge-late">Checking DB...</span></li>
+          <li><a href="/login.html" class="btn btn-secondary btn-sm">Sign In</a></li>
+          <li><a href="/register.html" class="btn btn-primary btn-sm">Student Enrollment</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <h1 class="hero-title">
+          Real-Time Classroom Engagement &amp; <span>Learning Analytics</span>
+        </h1>
+        <p class="hero-subtitle">
+          A full-stack higher education platform delivering verified attendance tracking, live interactive lecture polls, real-time doubt resolution, and academic compliance analytics.
+        </p>
+        <div class="hero-actions">
+          <a href="/login.html" class="btn btn-primary">Enter Classroom Portal</a>
+          <a href="#demo" class="btn btn-secondary">Faculty Evaluation Demo</a>
+        </div>
+
+        <!-- Polished Live Classroom Dashboard Mockup -->
+        <div class="hero-mockup-wrapper">
+          <div class="hero-mockup-container">
+            <div class="mockup-chrome">
+              <div class="mockup-dots">
+                <span class="mockup-dot red"></span>
+                <span class="mockup-dot yellow"></span>
+                <span class="mockup-dot green"></span>
+              </div>
+              <div class="mockup-address-bar">
+                <span class="mockup-lock-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </span>
+                <span class="mockup-url-text">classpulse.internal/live-session/CS402-AI</span>
+              </div>
+              <span class="badge badge-present" style="font-size:0.65rem;">● Live Active</span>
+            </div>
+
+            <!-- University Lecture Hall Showcase Image Banner (ISSUE-LP-01) -->
+            <div class="mockup-hero-media">
+              <img 
+                src="/assets/img/classroom-hero.svg" 
+                alt="University lecture hall with students using ClassPulse real-time engagement system" 
+                class="mockup-hero-image"
+                style="display: block; width: 100%; height: auto;"
+                loading="eager"
+                onerror="this.onerror=null; this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+              >
+              <div class="mockup-hero-fallback" style="display:none;">
+                <span>● University Lecture Hall CS-101 • Connected via ClassPulse</span>
+              </div>
+            </div>
+
+            <div class="mockup-body">
+              <div class="mockup-stats-grid">
+                <div class="mockup-stat-card">
+                  <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Session Attendance</div>
+                  <div style="font-size:1.35rem;font-weight:800;color:#34d399;margin-top:2px;">91.4% <span style="font-size:0.75rem;color:var(--text-dim);font-weight:500;">(38/42 Present)</span></div>
+                  <div style="background:rgba(255,255,255,0.1);height:4px;border-radius:2px;margin-top:6px;overflow:hidden;">
+                    <div style="background:#10b981;height:100%;width:91.4%;"></div>
+                  </div>
+                </div>
+
+                <div class="mockup-stat-card">
+                  <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Lecture Poll Status</div>
+                  <div style="font-size:1.35rem;font-weight:800;color:white;margin-top:2px;">35 Votes <span style="font-size:0.75rem;color:var(--primary-light);font-weight:500;">(83% Cohort)</span></div>
+                  <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Q: Optimization of Transformer Attention</div>
+                </div>
+
+                <div class="mockup-stat-card">
+                  <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Doubt Resolution</div>
+                  <div style="font-size:1.35rem;font-weight:800;color:#818cf8;margin-top:2px;">100% <span style="font-size:0.75rem;color:var(--text-dim);font-weight:500;">(3/3 Resolved)</span></div>
+                  <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Dr. Rajesh Sharma responded in real-time</div>
+                </div>
+              </div>
+
+              <div class="mockup-panels-grid">
+                <div style="background:rgba(15,23,42,0.6);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1.15rem;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                    <span style="font-size:0.75rem;font-weight:700;color:white;text-transform:uppercase;letter-spacing:0.04em;">Live Concept Check</span>
+                    <span class="badge badge-active" style="font-size:0.65rem;">Active Poll</span>
+                  </div>
+                  <p style="font-size:0.85rem;color:white;margin-bottom:0.85rem;font-weight:600;">Which optimizer adapts per-parameter learning rates using second moments?</p>
+
+                  <div style="display:flex;flex-direction:column;gap:0.5rem;">
+                    <div style="background:rgba(30,41,59,0.7);border:1px solid rgba(99,102,241,0.3);border-radius:var(--radius-md);padding:0.5rem 0.75rem;position:relative;overflow:hidden;">
+                      <div style="position:absolute;left:0;top:0;bottom:0;width:74%;background:rgba(99,102,241,0.25);"></div>
+                      <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-size:0.78rem;">
+                        <span style="color:white;font-weight:600;">Adam Optimizer ✓ (Correct)</span>
+                        <span style="font-family:var(--font-mono);color:#a5b4fc;font-weight:700;">26 votes (74%)</span>
+                      </div>
+                    </div>
+
+                    <div style="background:rgba(30,41,59,0.7);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:0.5rem 0.75rem;position:relative;overflow:hidden;">
+                      <div style="position:absolute;left:0;top:0;bottom:0;width:17%;background:rgba(99,102,241,0.12);"></div>
+                      <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-size:0.78rem;">
+                        <span style="color:var(--text-muted);">Standard SGD with Momentum</span>
+                        <span style="font-family:var(--font-mono);color:var(--text-dim);">6 votes (17%)</span>
+                      </div>
+                    </div>
+
+                    <div style="background:rgba(30,41,59,0.7);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:0.5rem 0.75rem;position:relative;overflow:hidden;">
+                      <div style="position:absolute;left:0;top:0;bottom:0;width:9%;background:rgba(99,102,241,0.12);"></div>
+                      <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-size:0.78rem;">
+                        <span style="color:var(--text-muted);">Batch Gradient Descent</span>
+                        <span style="font-family:var(--font-mono);color:var(--text-dim);">3 votes (9%)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="background:rgba(15,23,42,0.6);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1.15rem;display:flex;flex-direction:column;justify-content:space-between;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                      <span style="font-size:0.75rem;font-weight:700;color:white;text-transform:uppercase;letter-spacing:0.04em;">Recent Doubt Thread</span>
+                      <span class="badge badge-present" style="font-size:0.65rem;">Resolved</span>
+                    </div>
+                    <div style="font-size:0.8125rem;color:white;font-weight:600;margin-bottom:0.35rem;">
+                      Q: Why scale QK^T by sqrt(d_k) before softmax?
+                    </div>
+                    <p style="font-size:0.72rem;color:var(--text-muted);line-height:1.4;">
+                      Asked by <strong style="color:#34d399;">Priya Patel</strong> • Answered by <strong style="color:#818cf8;">Dr. Sharma</strong>: Prevents dot products from pushing softmax into regions with vanishing gradients.
+                    </p>
+                  </div>
+                  <div style="margin-top:0.75rem;padding-top:0.65rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--text-dim);">
+                    <span>MySQL Audit: verified</span>
+                    <span style="color:#34d399;font-weight:600;">● Real-time synced</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features Grid -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Engineered for Academic Excellence</h2>
+          <p>Built with standard HTML5, CSS3, and Vanilla JavaScript with Express backend support.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                <rect x="9" y="3" width="6" height="4" rx="2"></rect>
+                <path d="m9 14 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Verified Attendance Roster</h3>
+            <p>One-click attendance marking for Present, Late, and Absent with unique database constraint enforcement and automated percentage calculation.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+                <line x1="2" y1="20" x2="22" y2="20"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Live Classroom Polls</h3>
+            <p>Instructors launch instant conceptual polls during lectures. Students vote and watch real-time percentage distribution bars with duplicate vote prevention.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Session Doubt Board</h3>
+            <p>Structured question feed allowing students to ask doubts during lectures. Faculty provide official answers and mark items as resolved.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">75% Attendance Risk Alerts</h3>
+            <p>Aggregated cohort performance analytics flagging students falling below mandatory university attendance criteria.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Role-Based Security</h3>
+            <p>Distinct portals for faculty and students secured via bcryptjs password hashing, JWT authorization, and server-side role validation.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">MySQL 8.0 Architecture</h3>
+            <p>Relational database schema with versioned SQL migrations, parameterized SQL queries, and zero data corruption guarantee.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Syllabus Mapping Section -->
+    <section id="syllabus" class="features-section" style="background-color: var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">GSS302 Syllabus Coverage</h2>
+          <p>Concrete evidence of core web development concepts taught in laboratory modules.</p>
+        </div>
+
+        <div class="syllabus-grid">
+          <div class="card" style="border-top:3px solid var(--primary);">
+            <div style="font-size:0.7rem;font-weight:800;color:var(--primary-light);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.35rem;">Module 01</div>
+            <h3 style="color:white;margin-bottom:0.75rem;font-size:1.15rem;">Semantic HTML5</h3>
+            <p>Semantic document architecture utilizing standard tags (<code style="color:#a5b4fc;">&lt;header&gt;</code>, <code style="color:#a5b4fc;">&lt;nav&gt;</code>, <code style="color:#a5b4fc;">&lt;main&gt;</code>, <code style="color:#a5b4fc;">&lt;section&gt;</code>, <code style="color:#a5b4fc;">&lt;article&gt;</code>, <code style="color:#a5b4fc;">&lt;footer&gt;</code>), accessible tables with <code style="color:#a5b4fc;">&lt;thead&gt;</code>/<code style="color:#a5b4fc;">&lt;tbody&gt;</code>, and standardized form elements.</p>
+          </div>
+
+          <div class="card" style="border-top:3px solid var(--accent-violet);">
+            <div style="font-size:0.7rem;font-weight:800;color:#c084fc;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.35rem;">Module 02</div>
+            <h3 style="color:white;margin-bottom:0.75rem;font-size:1.15rem;">CSS3 Box Model &amp; Grid</h3>
+            <p>Custom CSS properties (variables), CSS Grid for metric cards, Flexbox for alignments, media queries for mobile-first responsiveness without external frameworks, and hover/focus pseudo-classes.</p>
+          </div>
+
+          <div class="card" style="border-top:3px solid var(--accent-emerald);">
+            <div style="font-size:0.7rem;font-weight:800;color:#34d399;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.35rem;">Module 03</div>
+            <h3 style="color:white;margin-bottom:0.75rem;font-size:1.15rem;">Vanilla JavaScript (ES6+)</h3>
+            <p>DOM manipulation via <code style="color:#a5b4fc;">document.querySelector</code>, safe string insertion via <code style="color:#a5b4fc;">textContent</code>, event listeners, array aggregations, and asynchronous REST fetch calls with JWT authorization headers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Viva Evaluation Demo Accounts -->
+    <section id="demo" class="features-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Faculty Viva Demonstration Accounts</h2>
+          <p>Click any pre-configured persona below for immediate 1-click evaluation access via authentic credentials.</p>
+        </div>
+
+        <div class="demo-grid" style="max-width:880px;margin:0 auto;">
+          <div class="demo-card" style="border-top:3px solid #6366f1;">
+            <div class="persona-avatar avatar-teacher">
+              <img 
+                src="/assets/img/avatar-rajesh-sharma.svg" 
+                alt="Dr. Rajesh Sharma" 
+                class="persona-avatar-img"
+                onload="const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='none';"
+                onerror="this.style.display='none'; const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='flex';"
+              >
+              <span class="persona-avatar-fallback" style="display:none;">RS</span>
+            </div>
+            <span class="persona-role-badge" style="background:rgba(99,102,241,0.15);color:#a5b4fc;border:1px solid rgba(99,102,241,0.3);">Faculty Member</span>
+            <h4 style="color:white;margin-bottom:0.25rem;font-size:1.05rem;">Dr. Rajesh Sharma</h4>
+            <p style="font-size:0.75rem;margin-bottom:0.75rem;color:var(--text-dim);">AI &amp; Deep Learning Lead</p>
+            <button class="btn btn-primary btn-sm" style="width:100%;" data-demo-role="teacher">Launch Faculty Portal</button>
+            <span class="demo-credential-pill">rajesh.sharma@college.edu • Password@123</span>
+          </div>
+
+          <div class="demo-card" style="border-top:3px solid #10b981;">
+            <div class="persona-avatar avatar-student1">
+              <img 
+                src="/assets/img/avatar-priya-patel.svg" 
+                alt="Priya Patel" 
+                class="persona-avatar-img"
+                onload="const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='none';"
+                onerror="this.style.display='none'; const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='flex';"
+              >
+              <span class="persona-avatar-fallback" style="display:none;">PP</span>
+            </div>
+            <span class="persona-role-badge" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);">Student (High Attendance)</span>
+            <h4 style="color:white;margin-bottom:0.25rem;font-size:1.05rem;">Priya Patel</h4>
+            <p style="font-size:0.75rem;margin-bottom:0.75rem;color:var(--text-dim);">Roll: 21BCSE104 • Attendance: &gt;90%</p>
+            <button class="btn btn-secondary btn-sm" style="width:100%;" data-demo-role="student1">Launch Student Portal</button>
+            <span class="demo-credential-pill">priya.patel@student.edu • Password@123</span>
+          </div>
+
+          <div class="demo-card" style="border-top:3px solid #38bdf8;">
+            <div class="persona-avatar avatar-student2">
+              <img 
+                src="/assets/img/avatar-rahul-verma.svg" 
+                alt="Rahul Verma" 
+                class="persona-avatar-img"
+                onload="const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='none';"
+                onerror="this.style.display='none'; const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='flex';"
+              >
+              <span class="persona-avatar-fallback" style="display:none;">RV</span>
+            </div>
+            <span class="persona-role-badge" style="background:rgba(56,189,248,0.15);color:#7dd3fc;border:1px solid rgba(56,189,248,0.3);">Student (Enrolled)</span>
+            <h4 style="color:white;margin-bottom:0.25rem;font-size:1.05rem;">Rahul Verma</h4>
+            <p style="font-size:0.75rem;margin-bottom:0.75rem;color:var(--text-dim);">Roll: 21BCSE142 • Regular Enrolled</p>
+            <button class="btn btn-secondary btn-sm" style="width:100%;" data-demo-role="student2">Launch Student Portal</button>
+            <span class="demo-credential-pill">rahul.verma@student.edu • Password@123</span>
+          </div>
+        </div>
+        <p style="text-align:center;font-size:0.75rem;color:var(--text-dim);margin-top:1.25rem;">
+          Verified Authentication: Both one-click portal launch and manual credential login use the authentic Express <code style="color:#a5b4fc;">/api/auth/login</code> verification flow with bcrypt password hashing.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <span style="font-weight:700;color:white;font-size:1.1rem;">ClassPulse</span>
+          <p style="margin-top:0.25rem;">Real-Time Classroom Engagement &amp; Learning Analytics System</p>
+        </div>
+        <div>
+          <span style="font-weight:600;color:white;display:block;margin-bottom:0.5rem;">Course Information</span>
+          <p>GSS302: Web Development Fundamentals (HTML, CSS and JavaScript)</p>
+          <p>B.Tech Computer Science &amp; Engineering</p>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 ClassPulse Project. Designed for University Semester Evaluation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

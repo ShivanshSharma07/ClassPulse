@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Command Center — ClassPulse</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="/teacher-dashboard.html" class="brand-logo">
+        <div class="brand-icon">CP</div>
+        <div>
+          <span class="brand-text">ClassPulse</span>
+          <span class="brand-badge">Faculty Portal</span>
+        </div>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span id="db-status-badge" class="badge badge-late">DB: Checking...</span>
+
+        <!-- Viva Demo Dropdown -->
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <span style="font-size:0.75rem;color:var(--text-dim);" class="hidden-mobile">Viva Switch:</span>
+          <button class="btn btn-secondary btn-sm" data-demo-role="student1">View as Student</button>
+        </div>
+
+        <!-- User Profile Pill -->
+        <div style="display:flex;align-items:center;gap:0.75rem;padding-left:0.75rem;border-left:1px solid var(--border-subtle);">
+          <div style="text-align:right;" class="hidden-mobile">
+            <span class="current-user-name" style="font-size:0.8125rem;font-weight:700;color:white;display:block;">Faculty Member</span>
+            <span style="font-size:0.6875rem;color:var(--primary-light);font-family:var(--font-mono);text-transform:uppercase;">Teacher</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" data-action="logout" title="Sign Out">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Main Layout -->
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="portal-role-tag">
+          <span class="portal-role-title">Faculty Portal</span>
+          <span class="portal-role-badge">Teacher</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/teacher-dashboard.html" class="sidebar-link active">
+            <span>📊</span> Dashboard Overview
+          </a>
+          <a href="/attendance.html" class="sidebar-link">
+            <span>📋</span> Attendance Roster
+          </a>
+          <a href="/polls.html" class="sidebar-link">
+            <span>🗳️</span> Interactive Polls
+          </a>
+          <a href="/doubts.html" class="sidebar-link">
+            <span>❓</span> Doubts &amp; Inquiries
+          </a>
+          <a href="/profile.html" class="sidebar-link">
+            <span>⚙️</span> Profile &amp; Settings
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <p style="font-weight:700;color:var(--text-muted);">ClassPulse MVP v1.0</p>
+        <p>B.Tech CSE Project • GSS302</p>
+        <p style="font-family:var(--font-mono);font-size:0.6875rem;margin-top:0.25rem;">DB: classpulse_db</p>
+      </div>
+    </aside>
+
+    <!-- Main Canvas -->
+    <main class="main-content">
+      <!-- Welcome Banner -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Welcome, <span class="current-user-name">Professor</span></h1>
+          <p class="page-subtitle">Real-time classroom monitoring, student attendance rosters, and live lecture interaction.</p>
+        </div>
+        <div style="display:flex;gap:0.75rem;">
+          <button id="open-create-session-modal" class="btn btn-primary">
+            <span>+</span> Schedule Lecture
+          </button>
+          <a href="/attendance.html" class="btn btn-secondary">
+            <span>✓</span> Take Attendance
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Metric Cards -->
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-header">
+            <span>Enrolled Students</span>
+            <span>👥</span>
+          </div>
+          <div id="metric-total-students" class="metric-value">0</div>
+          <div class="metric-subtext">Verified active student cohort</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <span>Average Attendance</span>
+            <span>📈</span>
+          </div>
+          <div id="metric-avg-attendance" class="metric-value emerald">0%</div>
+          <div class="attendance-progress-bar">
+            <div id="teacher-avg-progress" class="attendance-progress-fill emerald" style="width: 0%;"></div>
+          </div>
+          <div class="metric-subtext">Calculated from MySQL attendance table</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <span>Doubt Resolution</span>
+            <span>❓</span>
+          </div>
+          <div id="metric-doubt-resolution" class="metric-value indigo">0%</div>
+          <div class="metric-subtext">Faculty answers provided during lectures</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <span>Active Lectures</span>
+            <span>⚡</span>
+          </div>
+          <div id="metric-active-lectures" class="metric-value amber">0</div>
+          <div class="metric-subtext">Currently live classroom sessions</div>
+        </div>
+      </section>
+
+      <!-- Lecture Sessions & Attendance Actions -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Classroom Lecture Sessions</h2>
+            <p style="font-size:0.75rem;color:var(--text-dim);margin-top:2px;">Select any session to record attendance or launch polls</p>
+          </div>
+          <a href="/attendance.html" class="btn btn-outline btn-sm">View Full Roster</a>
+        </div>
+
+        <div id="dashboard-sessions-list">
+          <p class="text-dim text-center py-4">Loading sessions...</p>
+        </div>
+      </section>
+
+      <!-- At-Risk Attendance Monitoring Table (< 75%) -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" style="color:#fbbf24;">⚠️ Attendance Risk Monitoring (&lt; 75%)</h2>
+            <p style="font-size:0.75rem;color:var(--text-dim);margin-top:2px;">Students currently below the university mandatory eligibility requirement</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Academic Email</th>
+                <th>Classes Attended</th>
+                <th>Attendance %</th>
+              </tr>
+            </thead>
+            <tbody id="risk-students-tbody">
+              <tr><td colspan="4" style="text-align:center;padding:1rem;">Calculating risk statistics...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create Session Modal -->
+  <div id="create-session-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color:white;font-size:1.125rem;">Schedule Classroom Lecture</h3>
+        <button id="close-create-session-modal" class="modal-close">&times;</button>
+      </div>
+      <form id="create-session-form">
+        <div class="form-group">
+          <label for="session-title" class="form-label">Lecture Topic / Title</label>
+          <input type="text" id="session-title" class="form-input" placeholder="e.g. Graph Neural Networks & Message Passing" required>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div class="form-group">
+            <label for="session-course-code" class="form-label">Course Code</label>
+            <select id="session-course-code" class="form-select">
+              <option value="CS402-AI">CS402-AI (Artificial Intelligence)</option>
+              <option value="CS301-DB">CS301-DB (Database Systems)</option>
+              <option value="CS405-DS">CS405-DS (Distributed Systems)</option>
+              <option value="CS303-OS">CS303-OS (Operating Systems)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="session-datetime" class="form-label">Scheduled Date &amp; Time</label>
+            <input type="datetime-local" id="session-datetime" class="form-input" required>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('create-session-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Schedule Lecture</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

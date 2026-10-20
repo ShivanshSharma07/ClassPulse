@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doubts & Q&A Discussion Board — ClassPulse</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon">CP</div>
+        <div>
+          <span class="brand-text">ClassPulse</span>
+          <span class="brand-badge">Doubts Hub</span>
+        </div>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span id="db-status-badge" class="badge badge-late">DB: Checking...</span>
+        <button class="btn btn-secondary btn-sm" data-action="logout">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="portal-role-tag">
+          <span class="portal-role-title">Portal Navigation</span>
+          <span class="portal-role-badge current-user-role">Role</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/student-dashboard.html" class="sidebar-link" id="overview-link">
+            <span>📊</span> Dashboard Overview
+          </a>
+          <a href="/attendance.html" class="sidebar-link">
+            <span>📋</span> Attendance Records
+          </a>
+          <a href="/polls.html" class="sidebar-link">
+            <span>🗳️</span> Interactive Polls
+          </a>
+          <a href="/doubts.html" class="sidebar-link active">
+            <span>❓</span> Doubts &amp; Inquiries
+          </a>
+          <a href="/profile.html" class="sidebar-link">
+            <span>⚙️</span> Profile &amp; Settings
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <p style="font-weight:700;color:var(--text-muted);">ClassPulse</p>
+        <p style="font-size:0.6875rem;">Q&amp;A Moderation Board</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Lecture Doubts &amp; Inquiries</h1>
+          <p class="page-subtitle">Post academic queries during lecture; faculty reviews and records official solutions.</p>
+        </div>
+      </div>
+
+      <!-- Controls: Session Selector & Filter Bar -->
+      <div class="card" style="padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <div style="display:flex;align-items:center;gap:0.75rem;flex:1;min-width:280px;">
+          <label for="doubt-session-select" class="form-label" style="margin-bottom:0;white-space:nowrap;">Lecture Session:</label>
+          <select id="doubt-session-select" class="form-select" style="max-width:440px;"></select>
+        </div>
+
+        <div style="display:flex;gap:0.5rem;">
+          <button class="btn btn-primary btn-sm" data-doubt-filter="all">All Questions</button>
+          <button class="btn btn-secondary btn-sm" data-doubt-filter="pending">Pending</button>
+          <button class="btn btn-secondary btn-sm" data-doubt-filter="resolved">Resolved</button>
+        </div>
+      </div>
+
+      <!-- Student Ask Doubt Box -->
+      <div id="student-ask-doubt-box" class="card" style="display:none;">
+        <h3 class="card-title" style="margin-bottom:0.75rem;font-size:1rem;">Submit a Question to Faculty</h3>
+        <form id="ask-doubt-form">
+          <textarea id="doubt-question-input" class="form-textarea" rows="3" placeholder="Type your academic question regarding today's topics (e.g. Can someone clarify the Attention score normalization?)..." required></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:0.75rem;">
+            <button type="submit" class="btn btn-primary btn-sm">Post Question</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Doubts Feed -->
+      <div id="doubts-container">
+        <p class="text-dim text-center py-4">Loading lecture questions...</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/doubts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getCurrentUser();
+      if (user) {
+        if (user.role === 'student') {
+          document.getElementById('student-ask-doubt-box').style.display = 'block';
+        }
+        if (user.role === 'teacher') {
+          document.getElementById('overview-link').href = '/teacher-dashboard.html';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgStudent2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#bgStudent2)" stroke="#38bdf8" stroke-width="3"/>
+  <path d="M38,44 C38,26 48,18 60,18 C72,18 82,26 82,44 C82,34 76,24 60,24 C44,24 38,34 38,44 Z" fill="#0f172a"/>
+  <path d="M42,48 C42,32 50,24 60,24 C70,24 78,32 78,48 C78,64 71,73 60,73 C49,73 42,64 42,48 Z" fill="#fed7aa"/>
+  <path d="M40,36 C46,26 58,23 78,28 C74,25 66,21 56,22 C46,23 42,28 40,36 Z" fill="#1e293b"/>
+  <circle cx="51" cy="46" r="2.5" fill="#0f172a"/>
+  <circle cx="69" cy="46" r="2.5" fill="#0f172a"/>
+  <path d="M47,40 Q52,38 56,41" stroke="#0f172a" stroke-width="1.8" fill="none"/>
+  <path d="M64,41 Q68,38 73,40" stroke="#0f172a" stroke-width="1.8" fill="none"/>
+  <path d="M53,58 Q60,64 67,58" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+  <rect x="54" y="70" width="12" height="12" fill="#fdba74"/>
+  <path d="M26,112 C26,88 42,80 60,80 C78,80 94,88 94,112 Z" fill="#0369a1" stroke="#38bdf8" stroke-width="1.5"/>
+  <polygon points="60,80 50,94 70,94" fill="#38bdf8" opacity="0.4"/>
+</svg>

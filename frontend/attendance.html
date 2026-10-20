@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Roster & Verification — ClassPulse</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="/index.html" class="brand-logo">
+        <div class="brand-icon">CP</div>
+        <div>
+          <span class="brand-text">ClassPulse</span>
+          <span class="brand-badge">Attendance Module</span>
+        </div>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span id="db-status-badge" class="badge badge-late">DB: Checking...</span>
+        <button class="btn btn-secondary btn-sm" data-action="logout">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="portal-role-tag">
+          <span class="portal-role-title">Portal Navigation</span>
+          <span class="portal-role-badge current-user-role">Role</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/teacher-dashboard.html" class="sidebar-link" id="overview-link">
+            <span>📊</span> Dashboard Overview
+          </a>
+          <a href="/attendance.html" class="sidebar-link active">
+            <span>📋</span> Attendance Records
+          </a>
+          <a href="/polls.html" class="sidebar-link">
+            <span>🗳️</span> Interactive Polls
+          </a>
+          <a href="/doubts.html" class="sidebar-link">
+            <span>❓</span> Doubts &amp; Inquiries
+          </a>
+          <a href="/profile.html" class="sidebar-link">
+            <span>⚙️</span> Profile &amp; Settings
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <p style="font-weight:700;color:var(--text-muted);">ClassPulse</p>
+        <p style="font-size:0.6875rem;">Attendance Audit System</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Attendance Management &amp; Audit</h1>
+          <p class="page-subtitle">Record and audit verified student presence in MySQL table with unique constraints.</p>
+        </div>
+      </div>
+
+      <!-- TEACHER VIEW CONTAINER (Shown if teacher) -->
+      <div id="teacher-attendance-section">
+        <!-- Session Selector & Summary Card -->
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+            <div style="flex:1;min-width:280px;">
+              <label for="session-select" class="form-label">Select Classroom Lecture Session</label>
+              <select id="session-select" class="form-select" style="max-width:480px;"></select>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:1.5rem;border-left:1px solid var(--border-subtle);padding-left:1.5rem;">
+              <div>
+                <span style="font-size:0.6875rem;color:var(--text-dim);text-transform:uppercase;display:block;">Attendance Rate</span>
+                <span id="roster-attendance-rate" style="font-size:1.5rem;font-weight:800;color:#34d399;">0%</span>
+              </div>
+              <div>
+                <span style="font-size:0.6875rem;color:var(--text-dim);text-transform:uppercase;display:block;">Present</span>
+                <span id="roster-present-count" style="font-size:1.5rem;font-weight:800;color:white;">0</span>
+              </div>
+              <div>
+                <span style="font-size:0.6875rem;color:var(--text-dim);text-transform:uppercase;display:block;">Late</span>
+                <span id="roster-late-count" style="font-size:1.5rem;font-weight:800;color:#fbbf24;">0</span>
+              </div>
+              <div>
+                <span style="font-size:0.6875rem;color:var(--text-dim);text-transform:uppercase;display:block;">Absent</span>
+                <span id="roster-absent-count" style="font-size:1.5rem;font-weight:800;color:#fb7185;">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Roster Table -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Enrolled Student Roster</h2>
+              <p style="font-size:0.75rem;color:var(--text-dim);margin-top:2px;">Click status buttons to record attendance; changes persist immediately</p>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              <input type="text" id="search-roster" class="form-input" placeholder="Search student name..." style="max-width:220px;padding:0.4rem 0.75rem;font-size:0.75rem;">
+              <button id="mark-all-present-btn" class="btn btn-primary btn-sm">Mark All Present</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Academic Email</th>
+                  <th>Status</th>
+                  <th>Logged At</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="attendance-roster-tbody">
+                <tr><td colspan="5" style="text-align:center;padding:1.5rem;">Loading session attendance roster...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT VIEW CONTAINER (Shown if student) -->
+      <div id="student-attendance-section" style="display:none;">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+            <div>
+              <span style="font-size:0.75rem;font-weight:700;color:var(--primary-light);text-transform:uppercase;">Attendance Standing</span>
+              <h2 id="student-personal-rate" style="font-size:2.5rem;font-weight:800;color:#34d399;margin-top:0.25rem;">0%</h2>
+              <div class="attendance-progress-bar" style="max-width:320px;margin-bottom:0.5rem;">
+                <div id="student-standing-progress" class="attendance-progress-fill emerald" style="width:0%;"></div>
+              </div>
+              <p style="font-size:0.8125rem;color:var(--text-dim);">Formula: (Present + 0.8 × Late) / Total Completed Sessions</p>
+            </div>
+
+            <div style="display:flex;gap:1rem;">
+              <div class="metric-card" style="margin-bottom:0;padding:1rem;">
+                <span style="font-size:0.6875rem;color:var(--text-dim);text-transform:uppercase;">Attended Classes</span>
+                <div id="student-personal-attended" style="font-size:1.5rem;font-weight:800;color:white;margin-top:0.25rem;">0 / 0</div>
+              </div>
+              <div class="metric-card" style="margin-bottom:0;padding:1rem;">
+                <span style="font-size:0.6875rem;color:var(--text-dim);text-transform:uppercase;">Late Arrivals</span>
+                <div id="student-personal-late" style="font-size:1.5rem;font-weight:800;color:#fbbf24;margin-top:0.25rem;">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Chronological Lecture Attendance Log</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Course Code</th>
+                  <th>Lecture Title</th>
+                  <th>Date</th>
+                  <th style="text-align:right;">Recorded Status</th>
+                </tr>
+              </thead>
+              <tbody id="student-history-tbody">
+                <tr><td colspan="4" style="text-align:center;padding:1rem;">Loading personal attendance history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/attendance.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getCurrentUser();
+      if (user && user.role === 'student') {
+        document.getElementById('teacher-attendance-section').style.display = 'none';
+        document.getElementById('student-attendance-section').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

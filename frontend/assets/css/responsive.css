@@ -1,0 +1,176 @@
+/**
+ * ClassPulse — Responsive Design Media Queries
+ * Course: GSS302 Web Development Fundamentals (HTML5 & CSS3)
+ */
+
+/* Mobile Hamburger Toggle */
+.mobile-nav-toggle {
+  display: none;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid var(--border-medium);
+  color: white;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.mobile-nav-toggle:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--primary-light);
+}
+
+/* Tablet Layout (<= 1024px) */
+@media screen and (max-width: 1024px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 1rem;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sidebar-link {
+    font-size: 0.8125rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .main-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+  }
+}
+
+/* Desktop Layout (>= 769px) - Strictly ensure nav-links visible and toggle hidden */
+@media screen and (min-width: 769px) {
+  .mobile-nav-toggle {
+    display: none !important;
+  }
+
+  .nav-links {
+    display: flex !important;
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    flex-direction: row !important;
+  }
+}
+
+/* Mobile Layout (<= 768px) */
+@media screen and (max-width: 768px) {
+  .mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    background-color: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-direction: column;
+    padding: 1.25rem 1.5rem;
+    gap: 0.875rem;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+    z-index: 1001;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links li .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .hero-section {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .hero-title {
+    font-size: 1.85rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .modal-box {
+    padding: 1.25rem;
+  }
+}
+
+/* AI Studio Split-Screen Preview (~560px-680px) & Mobile Stack (< 520px) */
+@media screen and (max-width: 520px) {
+  .features-grid,
+  .syllabus-grid,
+  .demo-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem;
+  }
+
+  .mockup-body {
+    padding: 1rem;
+  }
+
+  .mockup-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

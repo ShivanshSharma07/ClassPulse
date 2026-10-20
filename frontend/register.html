@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Enrollment — ClassPulse</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body style="justify-content:center;align-items:center;padding:2rem 1rem;min-height:100vh;overflow-y:auto;background:radial-gradient(circle at 50% 20%, #064e3b, var(--bg-primary) 70%);">
+
+  <main style="width:100%;max-width:480px;padding:1.5rem;">
+    <!-- Brand Header -->
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <a href="/index.html" class="brand-logo" style="justify-content:center;margin-bottom:0.75rem;">
+        <div class="brand-icon" style="background:linear-gradient(135deg, var(--accent-emerald), #059669);">CP</div>
+        <span class="brand-text">ClassPulse</span>
+      </a>
+      <h1 style="font-size:1.5rem;color:white;">Student Enrollment</h1>
+      <p style="font-size:0.8125rem;">Register your student identity for lecture engagement and attendance</p>
+    </div>
+
+    <!-- Institutional Policy Notice -->
+    <div class="alert alert-info" style="margin-bottom:1.25rem;">
+      <span>🛡️ <strong>Institutional Policy:</strong> Self-registration is strictly restricted to Student accounts. Faculty credentials must be provisioned directly in the academic MySQL database.</span>
+    </div>
+
+    <!-- Registration Card -->
+    <div class="card" style="padding:2rem;">
+      <div id="auth-alert" class="alert" style="display:none;"></div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" id="name" class="form-input" placeholder="e.g. Ananya Sen" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Student University Email</label>
+          <input type="email" id="email" class="form-input" placeholder="e.g. ananya.sen@student.edu" required autocomplete="email">
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div class="form-group">
+            <label for="roll_no" class="form-label">Roll Number</label>
+            <input type="text" id="roll_no" class="form-input" placeholder="e.g. 21BCSE150">
+          </div>
+
+          <div class="form-group">
+            <label for="department" class="form-label">Department</label>
+            <select id="department" class="form-select">
+              <option value="CSE (AI/ML)">CSE (AI/ML)</option>
+              <option value="CSE (Core)">CSE (Core)</option>
+              <option value="Information Tech">Information Tech</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password (min 6 characters)</label>
+          <input type="password" id="password" class="form-input" placeholder="Create a secure password" required minlength="6" autocomplete="new-password">
+        </div>
+
+        <div class="form-group">
+          <label for="confirm_password" class="form-label">Confirm Password</label>
+          <input type="password" id="confirm_password" class="form-input" placeholder="Re-enter your password" required minlength="6" autocomplete="new-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;background-color:var(--accent-emerald);margin-top:0.5rem;">
+          Complete Student Registration
+        </button>
+      </form>
+
+      <div style="text-align:center;margin-top:1.5rem;font-size:0.8125rem;color:var(--text-muted);">
+        Already registered? <a href="/login.html" style="font-weight:600;color:var(--accent-emerald);">Sign In</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>
