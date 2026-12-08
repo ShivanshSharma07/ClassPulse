@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS `users` (
   `email` VARCHAR(150) NOT NULL UNIQUE,
   `password_hash` VARCHAR(255) NOT NULL,
   `role` ENUM('student', 'teacher') NOT NULL DEFAULT 'student',
+  `department` VARCHAR(150) NOT NULL DEFAULT 'Computer Science & Engineering',
+  `roll_no` VARCHAR(50) NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   INDEX `idx_users_role` (`role`),

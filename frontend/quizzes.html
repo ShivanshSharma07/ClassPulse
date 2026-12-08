@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Quizzes &amp; Assessments — ClassPulse</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="/index.html" class="brand-logo" data-link="dashboard">
+        <div class="brand-icon" aria-hidden="true">CP</div>
+        <span class="brand-text">ClassPulse</span>
+        <span class="brand-subtitle hidden-mobile">Quizzes &amp; Assessments</span>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="logout">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="portal-role-tag">
+          <span class="portal-role-title">Portal Navigation</span>
+          <span class="portal-role-badge current-user-role">Role</span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Portal Navigation">
+          <a href="/student-dashboard.html" class="sidebar-link" id="overview-link">
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+            Dashboard Overview
+          </a>
+          <a href="/attendance.html" class="sidebar-link">
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="2"></rect><path d="m9 14 2 2 4-4"></path></svg>
+            Attendance Records
+          </a>
+          <a href="/polls.html" class="sidebar-link">
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+            Interactive Polls
+          </a>
+          <a href="/quizzes.html" class="sidebar-link active">
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
+            Quizzes &amp; Assessments
+          </a>
+          <a href="/doubts.html" class="sidebar-link">
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Doubts &amp; Inquiries
+          </a>
+          <a href="/profile.html" class="sidebar-link">
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20a8 8 0 0 1 16 0"></path></svg>
+            Profile &amp; Settings
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <p style="font-weight:700;color:var(--text-muted);">ClassPulse v1.0.0</p>
+        <p>Assessment Engine</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Classroom Quizzes &amp; Assessments</h1>
+          <p class="page-subtitle">Timed concept checks with server-side grading, anti-cheat answer protection, and live scoreboards.</p>
+        </div>
+        <div id="teacher-quiz-actions" style="display:none;">
+          <button type="button" id="open-create-quiz-btn" class="btn btn-primary">
+            + Create New Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Session Filter Card -->
+      <div class="card" style="padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <div style="display:flex;align-items:center;gap:0.75rem;flex:1;min-width:260px;">
+          <label for="quiz-session-select" class="form-label" style="margin-bottom:0;white-space:nowrap;">Lecture Session:</label>
+          <select id="quiz-session-select" class="form-select" style="max-width:440px;"></select>
+        </div>
+        <span style="font-size:0.78rem;color:var(--text-dim);">One submission per student enforced · Server-side grading verified</span>
+      </div>
+
+      <!-- Quizzes Container -->
+      <div id="quizzes-container">
+        <div class="card empty-state"><p>Loading classroom quizzes...</p></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Quiz Modal (Teacher Only) -->
+  <div id="create-quiz-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="create-quiz-title">
+    <div class="modal-box" style="max-width:680px;max-height:88vh;overflow-y:auto;">
+      <div class="modal-header">
+        <h3 id="create-quiz-title" style="color:white;font-size:1.125rem;">Create Classroom Quiz</h3>
+        <button type="button" id="close-create-quiz-modal" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="create-quiz-form">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="quiz-title-input" class="form-label">Quiz Title</label>
+            <input type="text" id="quiz-title-input" class="form-input" placeholder="e.g. Transformer Architecture Concept Check" required>
+          </div>
+          <div class="form-group">
+            <label for="quiz-limit-input" class="form-label">Time Limit (Minutes)</label>
+            <input type="number" id="quiz-limit-input" class="form-input" value="10" min="1" max="180" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="quiz-desc-input" class="form-label">Instructions / Description (Optional)</label>
+          <input type="text" id="quiz-desc-input" class="form-input" placeholder="e.g. Short 2-question checkpoint covering lecture concepts.">
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:1rem 0 0.75rem;">
+          <span class="form-label" style="margin-bottom:0;">Questions Builder</span>
+          <button type="button" id="add-quiz-question-btn" class="btn btn-outline btn-xs">+ Add Question</button>
+        </div>
+
+        <div id="quiz-questions-builder" style="display:flex;flex-direction:column;gap:1rem;"></div>
+
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.5rem;">
+          <button type="button" id="cancel-create-quiz-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Quiz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quiz Results Modal (Teacher Only) -->
+  <div id="quiz-results-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quiz-results-title">
+    <div class="modal-box" style="max-width:720px;max-height:86vh;overflow-y:auto;">
+      <div class="modal-header">
+        <div>
+          <h3 id="quiz-results-title" style="color:white;font-size:1.125rem;">Quiz Results Scoreboard</h3>
+          <p id="quiz-results-summary" style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;"></p>
+        </div>
+        <button type="button" id="close-quiz-results-modal" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Roll No</th>
+              <th>Score</th>
+              <th>Percentage</th>
+              <th style="text-align:right;">Submitted At</th>
+            </tr>
+          </thead>
+          <tbody id="quiz-results-tbody">
+            <tr><td colspan="5" style="text-align:center;padding:1.25rem;color:var(--text-muted);">Loading results...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/quizzes.js"></script>
+</body>
+</html>

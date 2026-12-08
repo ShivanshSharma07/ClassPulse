@@ -13,30 +13,22 @@
   <header class="navbar">
     <div class="container nav-content">
       <a href="/student-dashboard.html" class="brand-logo">
-        <div class="brand-icon" style="background:linear-gradient(135deg, var(--accent-emerald), #059669);">CP</div>
-        <div>
-          <span class="brand-text">ClassPulse</span>
-          <span class="brand-badge" style="background:rgba(16, 185, 129, 0.15);border-color:rgba(16, 185, 129, 0.35);color:#34d399;">Student Portal</span>
-        </div>
+        <div class="brand-icon" style="background:linear-gradient(135deg, var(--accent-emerald), #059669);" aria-hidden="true">CP</div>
+        <span class="brand-text">ClassPulse</span>
+        <span class="brand-subtitle hidden-mobile">Student Portal</span>
       </a>
 
-      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-      <div style="display:flex;align-items:center;gap:1rem;">
-        <span id="db-status-badge" class="badge badge-late">DB: Checking...</span>
-
-        <!-- Viva Switch Dropdown -->
-        <div style="display:flex;align-items:center;gap:0.5rem;">
-          <span style="font-size:0.75rem;color:var(--text-dim);" class="hidden-mobile">Viva Switch:</span>
-          <button class="btn btn-secondary btn-sm" data-demo-role="teacher">View as Faculty</button>
-        </div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm hidden-mobile" data-demo-role="teacher">View as Faculty</button>
 
         <div style="display:flex;align-items:center;gap:0.75rem;padding-left:0.75rem;border-left:1px solid var(--border-subtle);">
           <div style="text-align:right;" class="hidden-mobile">
             <span class="current-user-name" style="font-size:0.8125rem;font-weight:700;color:white;display:block;">Enrolled Student</span>
             <span style="font-size:0.6875rem;color:#34d399;font-family:var(--font-mono);text-transform:uppercase;">Student</span>
           </div>
-          <button class="btn btn-secondary btn-sm" data-action="logout" title="Sign Out">Log Out</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="logout" title="Sign Out">Log Out</button>
         </div>
       </div>
     </div>
@@ -49,32 +41,40 @@
       <div>
         <div class="portal-role-tag">
           <span class="portal-role-title">Student Portal</span>
-          <span class="portal-role-badge" style="background:rgba(16, 185, 129, 0.2);color:#34d399;">Student</span>
+          <span class="portal-role-badge" style="color:#34d399;">Student</span>
         </div>
 
-        <nav class="sidebar-nav">
+        <nav class="sidebar-nav" aria-label="Student Portal Navigation">
           <a href="/student-dashboard.html" class="sidebar-link active">
-            <span>📊</span> Dashboard Overview
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+            Dashboard Overview
           </a>
           <a href="/attendance.html" class="sidebar-link">
-            <span>📋</span> My Attendance Log
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="2"></rect><path d="m9 14 2 2 4-4"></path></svg>
+            My Attendance Log
           </a>
           <a href="/polls.html" class="sidebar-link">
-            <span>🗳️</span> Live Lecture Polls
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+            Live Lecture Polls
+          </a>
+          <a href="/quizzes.html" class="sidebar-link">
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
+            Quizzes &amp; Assessments
           </a>
           <a href="/doubts.html" class="sidebar-link">
-            <span>❓</span> My Doubts &amp; Q&amp;A
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            My Doubts &amp; Q&amp;A
           </a>
           <a href="/profile.html" class="sidebar-link">
-            <span>👤</span> Student Profile
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20a8 8 0 0 1 16 0"></path></svg>
+            Student Profile
           </a>
         </nav>
       </div>
 
       <div class="sidebar-footer">
-        <p style="font-weight:700;color:var(--text-muted);">ClassPulse MVP v1.0</p>
-        <p>B.Tech CSE Project • GSS302</p>
-        <p style="font-family:var(--font-mono);font-size:0.6875rem;margin-top:0.25rem;">Semester Evaluation Ready</p>
+        <p style="font-weight:700;color:var(--text-muted);">ClassPulse v1.0.0</p>
+        <p>B.Tech CSE · GSS302</p>
       </div>
     </aside>
 
@@ -83,24 +83,26 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">Welcome back, <span class="current-user-name">Student</span></h1>
-          <p class="page-subtitle">Access live lectures, cast poll responses, submit doubts, and monitor your semester attendance.</p>
+          <p class="page-subtitle">Check in to active lectures, cast live poll votes, track personal doubts, and manage course enrollments.</p>
         </div>
         <div id="student-compliance-status">
           <span class="badge badge-late">Checking Compliance...</span>
         </div>
       </div>
 
-      <!-- Live Lecture Banner -->
-      <div id="student-active-lecture-banner" class="alert alert-success" style="display:none;margin-bottom:1.5rem;padding:1.25rem;border-radius:var(--radius-xl);">
-        <div style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:1rem;">
-          <div>
-            <span style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#059669;display:block;">⚡ Live Lecture In Progress</span>
-            <h3 id="active-lecture-title" style="color:white;font-size:1.15rem;margin-top:0.25rem;">Active Classroom Session</h3>
-          </div>
-          <div style="display:flex;gap:0.5rem;">
-            <a href="/polls.html" class="btn btn-primary btn-sm">Join Live Poll</a>
-            <a href="/doubts.html" class="btn btn-secondary btn-sm">Ask Question</a>
-          </div>
+      <!-- Live Lecture & Self Check-In Banner -->
+      <div id="student-active-lecture-banner" class="checkin-banner" style="display:none;">
+        <div>
+          <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#34d399;display:block;">Live Lecture In Progress</span>
+          <h3 id="active-lecture-title" style="color:white;font-size:1.12rem;margin-top:0.2rem;">Active Classroom Session</h3>
+          <p id="active-lecture-checkin-note" style="font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem;"></p>
+        </div>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
+          <button type="button" id="active-lecture-checkin-btn" class="btn btn-emerald btn-sm" style="display:none;">Mark Present</button>
+          <span id="active-lecture-checked-badge" class="badge badge-present" style="display:none;">Checked In</span>
+          <a id="active-lecture-poll-link" href="/polls.html" class="btn btn-primary btn-sm">Join Live Poll</a>
+          <a id="active-lecture-quiz-link" href="/quizzes.html" class="btn btn-outline btn-sm">Take Quiz</a>
+          <a id="active-lecture-doubt-link" href="/doubts.html" class="btn btn-secondary btn-sm">Ask Question</a>
         </div>
       </div>
 
@@ -109,7 +111,7 @@
         <div class="metric-card">
           <div class="metric-header">
             <span>Your Attendance</span>
-            <span>🎯</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
           </div>
           <div id="student-attendance-rate" class="metric-value emerald">0%</div>
           <div class="attendance-progress-bar">
@@ -121,28 +123,28 @@
         <div class="metric-card">
           <div class="metric-header">
             <span>Sessions Attended</span>
-            <span>✅</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
           </div>
           <div id="student-attended-count" class="metric-value">0 / 0</div>
-          <div class="metric-subtext">Verified present in lecture logs</div>
+          <div id="student-late-subtext" class="metric-subtext">Verified present in lecture logs</div>
         </div>
 
         <div class="metric-card">
           <div class="metric-header">
-            <span>Late Arrivals</span>
-            <span>⏱️</span>
+            <span>Engagement Score</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
           </div>
-          <div id="student-late-count" class="metric-value amber">0</div>
-          <div class="metric-subtext">Weighted at 80% for eligibility</div>
+          <div id="student-engagement-score" class="metric-value indigo">0%</div>
+          <div id="student-poll-participation-subtext" class="metric-subtext">Weighted attendance &amp; poll participation</div>
         </div>
 
         <div class="metric-card">
           <div class="metric-header">
-            <span>Active Doubts</span>
-            <span>❓</span>
+            <span>My Doubts Resolved</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="m9 12 2 2 4-4"></path></svg>
           </div>
-          <div class="metric-value indigo">Q&amp;A</div>
-          <div class="metric-subtext">Direct faculty communication</div>
+          <div id="student-doubts-count" class="metric-value amber">0 / 0</div>
+          <div class="metric-subtext">Faculty responses to your questions</div>
         </div>
       </section>
 
@@ -151,17 +153,95 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Enrolled Course Lectures</h2>
-            <p style="font-size:0.75rem;color:var(--text-dim);margin-top:2px;">Select any lecture to participate in interactive polls or ask academic doubts</p>
+            <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Check in to open sessions, vote in live polls, or ask faculty doubts</p>
           </div>
+          <a href="/attendance.html" class="btn btn-outline btn-sm">Full Attendance Log</a>
         </div>
 
         <div id="student-sessions-list" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1rem;">
-          <p class="text-dim text-center py-4">Loading course lectures...</p>
+          <div class="empty-state" style="grid-column:1 / -1;"><p>Loading course lectures...</p></div>
+        </div>
+      </section>
+
+      <!-- Courses & Self-Enrollment -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">My Courses &amp; Enrollment</h2>
+            <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">View enrolled courses or join available department courses</p>
+          </div>
+        </div>
+        <div id="student-courses-grid" class="course-grid">
+          <div class="empty-state"><p>Loading courses...</p></div>
+        </div>
+      </section>
+
+      <!-- Personal Poll History & Personal Doubts -->
+      <section class="dashboard-split-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">My Poll Participation History</h2>
+              <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Your submitted responses across classroom polls</p>
+            </div>
+            <a href="/polls.html" class="btn btn-outline btn-xs">Open Polls</a>
+          </div>
+          <div id="student-poll-history">
+            <div class="empty-state"><p>Loading poll history...</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">My Doubts &amp; Faculty Replies</h2>
+              <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Track status and faculty explanations for your questions</p>
+            </div>
+            <a href="/doubts.html" class="btn btn-outline btn-xs">Ask Question</a>
+          </div>
+          <div id="student-doubts-history">
+            <div class="empty-state"><p>Loading your doubts...</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Quiz Performance & History -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">My Quiz Performance &amp; Submissions</h2>
+            <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Server-graded classroom quizzes and concept check scores</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.65rem;">
+            <span id="student-quiz-avg-badge" class="badge badge-active">Avg: 0%</span>
+            <a href="/quizzes.html" class="btn btn-outline btn-xs">Open Quizzes</a>
+          </div>
+        </div>
+        <div id="student-quiz-history">
+          <div class="empty-state"><p>Loading quiz submissions...</p></div>
+        </div>
+      </section>
+
+      <!-- GSS302 Syllabus Progress Visualization -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">GSS302 Course Syllabus Progress</h2>
+            <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Live progress synced with faculty module milestones</p>
+          </div>
+          <span id="student-syllabus-progress-badge" class="badge badge-present">0% Completed</span>
+        </div>
+        <div class="attendance-progress-bar" style="margin-bottom:1.15rem;margin-top:0;">
+          <div id="student-syllabus-progress-bar" class="attendance-progress-fill emerald" style="width:0%;"></div>
+        </div>
+        <div id="student-syllabus-list" class="syllabus-list">
+          <div class="empty-state"><p>Loading syllabus progress...</p></div>
         </div>
       </section>
     </main>
   </div>
 
+  <script src="/socket.io/socket.io.js"></script>
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/dashboard.js"></script>
 </body>

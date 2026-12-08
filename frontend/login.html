@@ -9,68 +9,226 @@
 </head>
 <body style="justify-content:center;align-items:center;padding:2rem 1rem;min-height:100vh;overflow-y:auto;background:radial-gradient(circle at 50% 20%, #1e1b4b, var(--bg-primary) 70%);">
 
-  <main style="width:100%;max-width:440px;padding:1.5rem;">
+  <main style="width:100%;max-width:460px;padding:1.25rem;">
     <!-- Brand Header -->
     <div style="text-align:center;margin-bottom:1.5rem;">
       <a href="/index.html" class="brand-logo" style="justify-content:center;margin-bottom:0.75rem;">
-        <div class="brand-icon">CP</div>
+        <div class="brand-icon" aria-hidden="true">CP</div>
         <span class="brand-text">ClassPulse</span>
       </a>
-      <h1 style="font-size:1.5rem;color:white;">Academic Sign In</h1>
-      <p style="font-size:0.8125rem;">Enter your university credentials to access lecture portals</p>
+      <h1 id="login-page-heading" style="font-size:1.5rem;color:white;">Academic Sign In</h1>
+      <p id="login-page-subheading" style="font-size:0.84rem;margin-top:0.25rem;">Enter your verified university credentials to access lecture portals</p>
     </div>
 
     <!-- Quick Demo Switcher for Faculty Examination -->
-    <div class="card" style="padding:1rem;background-color:rgba(30, 41, 59, 0.7);margin-bottom:1.25rem;">
-      <span style="font-size:0.75rem;font-weight:700;color:var(--primary-light);text-transform:uppercase;display:block;margin-bottom:0.5rem;">
-        ⚡ 1-Click Viva Demo Accounts (Populates &amp; Submits Login Form)
+    <div id="demo-switcher-card" class="card" style="padding:1rem;background-color:rgba(20, 30, 51, 0.85);margin-bottom:1.25rem;">
+      <span style="font-size:0.72rem;font-weight:700;color:var(--primary-light);text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:0.6rem;">
+        1-Click Viva Demo Accounts
       </span>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));gap:0.5rem;">
-        <button type="button" class="btn btn-secondary btn-sm" data-demo-role="teacher" title="rajesh.sharma@college.edu" style="display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.6rem;font-size:0.75rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(118px, 1fr));gap:0.5rem;">
+        <button type="button" class="btn btn-secondary btn-sm" data-demo-role="teacher" title="rajesh.sharma@college.edu" style="padding:0.42rem 0.6rem;font-size:0.75rem;">
           <span style="width:20px;height:20px;border-radius:50%;background:#4f46e5;color:white;font-size:0.65rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">RS</span>
           <span>Dr. Sharma</span>
         </button>
-        <button type="button" class="btn btn-secondary btn-sm" data-demo-role="student1" title="priya.patel@student.edu" style="display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.6rem;font-size:0.75rem;">
+        <button type="button" class="btn btn-secondary btn-sm" data-demo-role="student1" title="priya.patel@student.edu" style="padding:0.42rem 0.6rem;font-size:0.75rem;">
           <span style="width:20px;height:20px;border-radius:50%;background:#059669;color:white;font-size:0.65rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">PP</span>
           <span>Priya Patel</span>
         </button>
-        <button type="button" class="btn btn-secondary btn-sm" data-demo-role="student2" title="rahul.verma@student.edu" style="display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.6rem;font-size:0.75rem;">
+        <button type="button" class="btn btn-secondary btn-sm" data-demo-role="student2" title="rahul.verma@student.edu" style="padding:0.42rem 0.6rem;font-size:0.75rem;">
           <span style="width:20px;height:20px;border-radius:50%;background:#0284c7;color:white;font-size:0.65rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">RV</span>
           <span>Rahul Verma</span>
         </button>
       </div>
-      <p style="font-size:0.6875rem;color:var(--text-dim);margin-top:0.5rem;text-align:center;">
-        Verified demo password: <code style="color:#a5b4fc;">Password@123</code> • Authenticates via real <code style="color:#a5b4fc;">/api/auth/login</code>
+      <p style="font-size:0.72rem;color:var(--text-dim);margin-top:0.55rem;text-align:center;">
+        Authorized academic demo access · Verified institutional accounts
       </p>
     </div>
 
-    <!-- Sign In Card -->
+    <!-- Main Auth Card -->
     <div class="card" style="padding:2rem;">
-      <div id="auth-alert" class="alert" style="display:none;"></div>
+      <div id="auth-alert" class="alert" role="alert" style="display:none;margin-bottom:1rem;"></div>
 
-      <form id="login-form">
-        <div class="form-group">
-          <label for="email" class="form-label">University Email Address</label>
-          <input type="email" id="email" class="form-input" placeholder="e.g. rajesh.sharma@college.edu" required autocomplete="email">
+      <!-- PANEL 1: STANDARD SIGN IN -->
+      <section id="login-panel">
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="email" class="form-label">University Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="e.g. rajesh.sharma@college.edu" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+              <label for="password" class="form-label" style="margin-bottom:0;">Password</label>
+              <button type="button" id="open-forgot-password-btn" class="auth-link-btn" style="font-size:0.76rem;">
+                Forgot password?
+              </button>
+            </div>
+            <div class="password-field-wrap">
+              <input type="password" id="password" class="form-input" placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" class="password-toggle-btn" data-toggle-password="password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">
+            Sign In with Credentials
+          </button>
+        </form>
+
+        <!-- Prompt shown when login is blocked due to EMAIL_NOT_VERIFIED -->
+        <div id="unverified-cta-box" style="display:none;margin-top:1rem;padding:0.9rem;border-radius:var(--radius-md);background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.35);">
+          <p style="font-size:0.8rem;color:#fde68a;margin-bottom:0.65rem;">
+            Your email must be verified with a 6-digit OTP before signing in.
+          </p>
+          <button type="button" id="open-unverified-otp-btn" class="btn btn-emerald btn-sm" style="width:100%;justify-content:center;">
+            Verify Email with OTP Now
+          </button>
         </div>
 
-        <div class="form-group">
-          <label for="password" class="form-label">Password</label>
-          <input type="password" id="password" class="form-input" placeholder="Enter your password" required autocomplete="current-password">
+        <div style="text-align:center;margin-top:1.5rem;font-size:0.8125rem;color:var(--text-muted);">
+          Enrolled as a new student? <a href="/register.html" style="font-weight:600;">Create Student Account</a>
         </div>
+      </section>
 
-        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">
-          Sign In with Credentials
-        </button>
-      </form>
+      <!-- PANEL 2: VERIFY UNVERIFIED ACCOUNT INLINE -->
+      <section id="unverified-otp-panel" style="display:none;" aria-live="polite">
+        <h2 style="font-size:1.15rem;color:#ffffff;margin-bottom:0.35rem;text-align:center;">Verify Your Email Address</h2>
+        <p style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-bottom:0.75rem;">
+          Enter the 6-digit OTP sent to <strong id="login-otp-target-email" style="color:#a5b4fc;word-break:break-all;"></strong>
+        </p>
 
-      <div style="text-align:center;margin-top:1.5rem;font-size:0.8125rem;color:var(--text-muted);">
-        Enrolled as a new student? <a href="/register.html" style="font-weight:600;">Create Student Account</a>
-      </div>
+        <form id="login-verify-otp-form" novalidate>
+          <div class="otp-inputs-grid" id="login-otp-grid" role="group" aria-label="6-digit email verification code">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="OTP digit 1" autocomplete="one-time-code">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="OTP digit 2">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="OTP digit 3">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="OTP digit 4">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="OTP digit 5">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="OTP digit 6">
+          </div>
+
+          <div class="otp-meta-bar">
+            <span>Didn't receive a code?</span>
+            <button type="button" id="login-resend-otp-btn" class="auth-link-btn">Resend OTP</button>
+          </div>
+
+          <button type="submit" id="login-verify-otp-submit-btn" class="btn btn-primary" style="width:100%;">
+            Verify &amp; Sign In
+          </button>
+        </form>
+
+        <div style="text-align:center;margin-top:1rem;">
+          <button type="button" class="auth-link-btn" data-back-to-login style="color:var(--text-muted);">&larr; Back to Sign In</button>
+        </div>
+      </section>
+
+      <!-- PANEL 3: FORGOT PASSWORD & OTP RESET -->
+      <section id="forgot-password-panel" style="display:none;" aria-live="polite">
+        <h2 style="font-size:1.15rem;color:#ffffff;margin-bottom:0.35rem;">Reset Your Password</h2>
+
+        <!-- Step A: Request Reset OTP -->
+        <form id="forgot-request-form" novalidate>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.5;">
+            Enter your verified university email address and we will send a 6-digit password reset code.
+          </p>
+          <div class="form-group">
+            <label for="forgot_email" class="form-label">University Email Address</label>
+            <input type="email" id="forgot_email" class="form-input" placeholder="e.g. ananya.sen@university.edu" required autocomplete="email">
+          </div>
+          <button type="submit" id="forgot-request-btn" class="btn btn-primary" style="width:100%;">
+            Send Password Reset OTP
+          </button>
+        </form>
+
+        <!-- Step B: Enter Reset OTP + New Password -->
+        <form id="reset-password-form" style="display:none;" novalidate>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.75rem;line-height:1.5;">
+            Enter the 6-digit reset code sent to <strong id="reset-target-email" style="color:#a5b4fc;word-break:break-all;"></strong> and choose a strong new password.
+          </p>
+
+          <div class="otp-inputs-grid" id="reset-otp-grid" role="group" aria-label="6-digit password reset code">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="Reset OTP digit 1" autocomplete="one-time-code">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="Reset OTP digit 2">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="Reset OTP digit 3">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="Reset OTP digit 4">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="Reset OTP digit 5">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input indigo-focus" aria-label="Reset OTP digit 6">
+          </div>
+
+          <div class="otp-meta-bar">
+            <span>Code expires in <span id="reset-expiry-countdown" class="otp-timer-value">05:00</span></span>
+            <button type="button" id="reset-resend-otp-btn" class="auth-link-btn" disabled>Resend OTP (60s)</button>
+          </div>
+
+          <div class="form-group">
+            <label for="reset_new_password" class="form-label">New Password</label>
+            <div class="password-field-wrap">
+              <input type="password" id="reset_new_password" class="form-input" placeholder="Strong new password (8+ chars)" required minlength="8" autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-toggle-password="reset_new_password" aria-label="Show new password" aria-pressed="false">Show</button>
+            </div>
+            <div class="password-rules" id="reset-password-rules">
+              <span class="password-rule" data-rule="length">&#9675; 8+ characters</span>
+              <span class="password-rule" data-rule="upper">&#9675; 1 uppercase</span>
+              <span class="password-rule" data-rule="lower">&#9675; 1 lowercase</span>
+              <span class="password-rule" data-rule="digit">&#9675; 1 number</span>
+              <span class="password-rule" data-rule="special">&#9675; 1 special char</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reset_confirm_password" class="form-label">Confirm New Password</label>
+            <div class="password-field-wrap">
+              <input type="password" id="reset_confirm_password" class="form-input" placeholder="Re-enter new password" required minlength="8" autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-toggle-password="reset_confirm_password" aria-label="Show confirm password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="reset-password-submit-btn" class="btn btn-primary" style="width:100%;">
+            Update Password &amp; Revoke Old Sessions
+          </button>
+        </form>
+
+        <div style="text-align:center;margin-top:1.1rem;">
+          <button type="button" class="auth-link-btn" data-back-to-login style="color:var(--text-muted);">&larr; Back to Sign In</button>
+        </div>
+      </section>
+
+      <!-- PANEL 4: FACULTY INVITATION ACTIVATION (?invite=...) -->
+      <section id="faculty-invite-panel" style="display:none;" aria-live="polite">
+        <h2 style="font-size:1.15rem;color:#ffffff;margin-bottom:0.35rem;">Activate Faculty Account</h2>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.5;">
+          Set a strong password to verify your institutional invitation and activate your ClassPulse Faculty portal.
+        </p>
+
+        <form id="faculty-invite-form" novalidate>
+          <div class="form-group">
+            <label for="invite_password" class="form-label">Create Faculty Password</label>
+            <div class="password-field-wrap">
+              <input type="password" id="invite_password" class="form-input" placeholder="Create a strong password" required minlength="8" autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-toggle-password="invite_password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="invite_confirm_password" class="form-label">Confirm Password</label>
+            <div class="password-field-wrap">
+              <input type="password" id="invite_confirm_password" class="form-input" placeholder="Re-enter password" required minlength="8" autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-toggle-password="invite_confirm_password" aria-label="Show confirm password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="faculty-invite-submit-btn" class="btn btn-primary" style="width:100%;">
+            Verify Invitation &amp; Activate Faculty Account
+          </button>
+        </form>
+
+        <div style="text-align:center;margin-top:1rem;">
+          <button type="button" class="auth-link-btn" data-back-to-login style="color:var(--text-muted);">&larr; Back to Sign In</button>
+        </div>
+      </section>
     </div>
 
     <div style="text-align:center;margin-top:1rem;font-size:0.75rem;color:var(--text-dim);">
-      ClassPulse • Web Development Fundamentals (GSS302)
+      <a href="/index.html" style="color:var(--text-muted);">Return to Home</a> · ClassPulse · GSS302
     </div>
   </main>
 

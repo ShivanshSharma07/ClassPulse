@@ -1,13 +1,14 @@
 {
   "name": "classpulse",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "build": "node -e 'console.log(\"ClassPulse build verified\")'",
+    "build": "node -e 'console.log(\"ClassPulse v1.0.0 build verified\")'",
     "start": "node server.js",
-    "lint": "node --check server.js",
+    "lint": "node --check server.js && node --check backend/config/database.js && node --check backend/src/services/otpService.js && node --check backend/src/services/emailService.js && node --check backend/src/services/dataService.js && node --check backend/src/store/classpulseStore.js && node --check backend/src/middleware/auth.js && node --check backend/src/controllers/authController.js && node --check backend/src/routes/auth.js && node --check backend/src/realtime/socket.js && node --check backend/src/controllers/quizController.js && node --check backend/scripts/verify-smtp.js && node --check frontend/assets/js/app.js && node --check frontend/assets/js/auth.js && node --check frontend/assets/js/quizzes.js && node --check frontend/assets/js/dashboard.js",
+    "verify:smtp": "node backend/scripts/verify-smtp.js",
     "test": "node --test tests/**/*.test.js"
   },
   "dependencies": {
@@ -15,8 +16,12 @@
     "cors": "^2.8.6",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.1",
     "jsonwebtoken": "^9.0.3",
-    "mysql2": "^3.24.6"
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.6.4",
+    "socket.io": "^4.8.4"
   },
   "devDependencies": {
     "@types/bcryptjs": "^3.0.0",

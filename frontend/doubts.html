@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Doubts & Q&A Discussion Board — ClassPulse</title>
+  <title>Doubts &amp; Q&amp;A Discussion Board — ClassPulse</title>
   <link rel="stylesheet" href="/assets/css/styles.css">
   <link rel="stylesheet" href="/assets/css/dashboard.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
@@ -12,19 +12,16 @@
   <!-- Top Navbar -->
   <header class="navbar">
     <div class="container nav-content">
-      <a href="/index.html" class="brand-logo">
-        <div class="brand-icon">CP</div>
-        <div>
-          <span class="brand-text">ClassPulse</span>
-          <span class="brand-badge">Doubts Hub</span>
-        </div>
+      <a href="/index.html" class="brand-logo" data-link="dashboard">
+        <div class="brand-icon" aria-hidden="true">CP</div>
+        <span class="brand-text">ClassPulse</span>
+        <span class="brand-subtitle hidden-mobile">Doubts Hub</span>
       </a>
 
-      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-      <div style="display:flex;align-items:center;gap:1rem;">
-        <span id="db-status-badge" class="badge badge-late">DB: Checking...</span>
-        <button class="btn btn-secondary btn-sm" data-action="logout">Sign Out</button>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="logout">Sign Out</button>
       </div>
     </div>
   </header>
@@ -39,28 +36,37 @@
           <span class="portal-role-badge current-user-role">Role</span>
         </div>
 
-        <nav class="sidebar-nav">
+        <nav class="sidebar-nav" aria-label="Portal Navigation">
           <a href="/student-dashboard.html" class="sidebar-link" id="overview-link">
-            <span>📊</span> Dashboard Overview
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+            Dashboard Overview
           </a>
           <a href="/attendance.html" class="sidebar-link">
-            <span>📋</span> Attendance Records
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="2"></rect><path d="m9 14 2 2 4-4"></path></svg>
+            Attendance Records
           </a>
           <a href="/polls.html" class="sidebar-link">
-            <span>🗳️</span> Interactive Polls
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+            Interactive Polls
+          </a>
+          <a href="/quizzes.html" class="sidebar-link">
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
+            Quizzes &amp; Assessments
           </a>
           <a href="/doubts.html" class="sidebar-link active">
-            <span>❓</span> Doubts &amp; Inquiries
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Doubts &amp; Inquiries
           </a>
           <a href="/profile.html" class="sidebar-link">
-            <span>⚙️</span> Profile &amp; Settings
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20a8 8 0 0 1 16 0"></path></svg>
+            Profile &amp; Settings
           </a>
         </nav>
       </div>
 
       <div class="sidebar-footer">
-        <p style="font-weight:700;color:var(--text-muted);">ClassPulse</p>
-        <p style="font-size:0.6875rem;">Q&amp;A Moderation Board</p>
+        <p style="font-weight:700;color:var(--text-muted);">ClassPulse v1.0.0</p>
+        <p>Q&amp;A Moderation Module</p>
       </div>
     </aside>
 
@@ -69,27 +75,31 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">Lecture Doubts &amp; Inquiries</h1>
-          <p class="page-subtitle">Post academic queries during lecture; faculty reviews and records official solutions.</p>
+          <p class="page-subtitle">Post academic queries during lecture; faculty reviews and records official solutions in real time.</p>
         </div>
       </div>
 
-      <!-- Controls: Session Selector & Filter Bar -->
+      <!-- Controls: Session Selector, Search & Filter Bar -->
       <div class="card" style="padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-        <div style="display:flex;align-items:center;gap:0.75rem;flex:1;min-width:280px;">
+        <div style="display:flex;align-items:center;gap:0.75rem;flex:1;min-width:240px;">
           <label for="doubt-session-select" class="form-label" style="margin-bottom:0;white-space:nowrap;">Lecture Session:</label>
-          <select id="doubt-session-select" class="form-select" style="max-width:440px;"></select>
+          <select id="doubt-session-select" class="form-select" style="max-width:400px;"></select>
         </div>
 
-        <div style="display:flex;gap:0.5rem;">
-          <button class="btn btn-primary btn-sm" data-doubt-filter="all">All Questions</button>
-          <button class="btn btn-secondary btn-sm" data-doubt-filter="pending">Pending</button>
-          <button class="btn btn-secondary btn-sm" data-doubt-filter="resolved">Resolved</button>
+        <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+          <input type="text" id="doubt-search-input" class="form-input" placeholder="Search questions..." aria-label="Search doubts" style="max-width:200px;padding:0.42rem 0.75rem;font-size:0.78rem;">
+          <div class="segmented-control" role="tablist" aria-label="Filter doubts by status">
+            <button type="button" class="segmented-btn active" data-doubt-filter="all">All</button>
+            <button type="button" class="segmented-btn" data-doubt-filter="pending">Pending</button>
+            <button type="button" class="segmented-btn" data-doubt-filter="resolved">Resolved</button>
+            <button type="button" class="segmented-btn" id="my-doubts-filter-btn" data-doubt-filter="mine" style="display:none;">My Questions</button>
+          </div>
         </div>
       </div>
 
       <!-- Student Ask Doubt Box -->
       <div id="student-ask-doubt-box" class="card" style="display:none;">
-        <h3 class="card-title" style="margin-bottom:0.75rem;font-size:1rem;">Submit a Question to Faculty</h3>
+        <h2 class="card-title" style="margin-bottom:0.75rem;font-size:1rem;">Submit a Question to Faculty</h2>
         <form id="ask-doubt-form">
           <textarea id="doubt-question-input" class="form-textarea" rows="3" placeholder="Type your academic question regarding today's topics (e.g. Can someone clarify the Attention score normalization?)..." required></textarea>
           <div style="display:flex;justify-content:flex-end;margin-top:0.75rem;">
@@ -100,25 +110,13 @@
 
       <!-- Doubts Feed -->
       <div id="doubts-container">
-        <p class="text-dim text-center py-4">Loading lecture questions...</p>
+        <div class="card empty-state"><p>Loading lecture questions...</p></div>
       </div>
     </main>
   </div>
 
+  <script src="/socket.io/socket.io.js"></script>
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/doubts.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const user = getCurrentUser();
-      if (user) {
-        if (user.role === 'student') {
-          document.getElementById('student-ask-doubt-box').style.display = 'block';
-        }
-        if (user.role === 'teacher') {
-          document.getElementById('overview-link').href = '/teacher-dashboard.html';
-        }
-      }
-    });
-  </script>
 </body>
 </html>

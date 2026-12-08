@@ -1,14 +1,21 @@
-import { classpulseStore } from '../store/classpulseStore.js';
+import { dataService } from '../services/dataService.js';
+import { emitToRole, emitToSession } from '../realtime/socket.js';
 
 export async function getSessionDoubts(req, res) {
   try {
     const sessionId = parseInt(req.params.id, 10);
-    if (isNaN(sessionId)) {
+    if (!Number.isInteger(sessionId) || sessionId <= 0) {
       res.status(400).json({ success: false, error: 'Invalid session ID.' });
       return;
     }
 
-    const doubts = classpulseStore.getSessionDoubts(sessionId);
+    const access = await dataService.canUserAccessSession(req.user, sessionId);
+    if (!access.allowed) {
+      res.status(access.status || 403).json({ success: false, error: access.reason || 'Access denied.' });
+      return;
+    }
+
+    const doubts = await dataService.getSessionDoubts(sessionId);
 
     res.status(200).json({
       success: true,
@@ -17,7 +24,7 @@ export async function getSessionDoubts(req, res) {
       doubts,
     });
   } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
+    res.status(err.status || 500).json({ success: false, error: err.message });
   }
 }
 
@@ -29,25 +36,39 @@ export async function createDoubt(req, res) {
     }
 
     const sessionId = parseInt(req.params.id, 10);
-    const { question } = req.body;
-
-    if (!question || typeof question !== 'string' || question.trim().length < 5) {
-      res.status(400).json({ success: false, error: 'Please enter a clear question (min 5 characters).' });
+    if (!Number.isInteger(sessionId) || sessionId <= 0) {
+      res.status(400).json({ success: false, error: 'Invalid session ID.' });
       return;
     }
 
-    const doubt = classpulseStore.createDoubt(sessionId, req.user.id, question.trim());
+    const access = await dataService.canUserAccessSession(req.user, sessionId);
+    if (!access.allowed) {
+      res.status(access.status || 403).json({ success: false, error: access.reason || 'Not enrolled in this course.' });
+      return;
+    }
+
+    const { question } = req.body || {};
+    if (!question || typeof question !== 'string' || question.trim().length < 5 || question.trim().length > 2000) {
+      res.status(400).json({ success: false, error: 'Please enter a clear question (5–2000 characters).' });
+      return;
+    }
+
+    const doubt = await dataService.createDoubt(sessionId, req.user.id, question.trim());
+    const enriched = {
+      ...doubt,
+      student_name: req.user.name,
+    };
+
+    emitToSession(sessionId, 'doubt:created', { sessionId, doubt: enriched });
+    emitToRole('teacher', 'doubt:created', { sessionId, doubtId: enriched.id });
 
     res.status(201).json({
       success: true,
       message: 'Question submitted to the faculty.',
-      doubt: {
-        ...doubt,
-        student_name: req.user.name,
-      },
+      doubt: enriched,
     });
   } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
+    res.status(err.status || 400).json({ success: false, error: err.message });
   }
 }
 
@@ -59,9 +80,29 @@ export async function resolveDoubt(req, res) {
     }
 
     const doubtId = parseInt(req.params.id, 10);
-    const { answer } = req.body;
+    if (!Number.isInteger(doubtId) || doubtId <= 0) {
+      res.status(400).json({ success: false, error: 'Invalid doubt ID.' });
+      return;
+    }
 
-    const updated = classpulseStore.resolveDoubt(doubtId, answer ? String(answer).trim() : undefined);
+    const { answer } = req.body || {};
+    if (answer !== undefined && (typeof answer !== 'string' || answer.trim().length > 4000)) {
+      res.status(400).json({ success: false, error: 'Answer must be a valid string (max 4000 characters).' });
+      return;
+    }
+
+    const updated = await dataService.resolveDoubt(
+      doubtId,
+      answer && answer.trim() ? answer.trim() : undefined
+    );
+
+    if (updated?.session_id) {
+      emitToSession(updated.session_id, 'doubt:resolved', {
+        sessionId: updated.session_id,
+        doubt: updated,
+      });
+      emitToRole('teacher', 'doubt:resolved', { sessionId: updated.session_id, doubtId: updated.id });
+    }
 
     res.status(200).json({
       success: true,
@@ -69,6 +110,6 @@ export async function resolveDoubt(req, res) {
       doubt: updated,
     });
   } catch (err) {
-    res.status(400).json({ success: false, error: err.message });
+    res.status(err.status || 400).json({ success: false, error: err.message });
   }
 }

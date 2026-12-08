@@ -13,31 +13,22 @@
   <header class="navbar">
     <div class="container nav-content">
       <a href="/teacher-dashboard.html" class="brand-logo">
-        <div class="brand-icon">CP</div>
-        <div>
-          <span class="brand-text">ClassPulse</span>
-          <span class="brand-badge">Faculty Portal</span>
-        </div>
+        <div class="brand-icon" aria-hidden="true">CP</div>
+        <span class="brand-text">ClassPulse</span>
+        <span class="brand-subtitle hidden-mobile">Faculty Portal</span>
       </a>
 
-      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-      <div style="display:flex;align-items:center;gap:1rem;">
-        <span id="db-status-badge" class="badge badge-late">DB: Checking...</span>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm hidden-mobile" data-demo-role="student1">View as Student</button>
 
-        <!-- Viva Demo Dropdown -->
-        <div style="display:flex;align-items:center;gap:0.5rem;">
-          <span style="font-size:0.75rem;color:var(--text-dim);" class="hidden-mobile">Viva Switch:</span>
-          <button class="btn btn-secondary btn-sm" data-demo-role="student1">View as Student</button>
-        </div>
-
-        <!-- User Profile Pill -->
         <div style="display:flex;align-items:center;gap:0.75rem;padding-left:0.75rem;border-left:1px solid var(--border-subtle);">
           <div style="text-align:right;" class="hidden-mobile">
             <span class="current-user-name" style="font-size:0.8125rem;font-weight:700;color:white;display:block;">Faculty Member</span>
             <span style="font-size:0.6875rem;color:var(--primary-light);font-family:var(--font-mono);text-transform:uppercase;">Teacher</span>
           </div>
-          <button class="btn btn-secondary btn-sm" data-action="logout" title="Sign Out">Log Out</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="logout" title="Sign Out">Log Out</button>
         </div>
       </div>
     </div>
@@ -53,29 +44,37 @@
           <span class="portal-role-badge">Teacher</span>
         </div>
 
-        <nav class="sidebar-nav">
+        <nav class="sidebar-nav" aria-label="Faculty Portal Navigation">
           <a href="/teacher-dashboard.html" class="sidebar-link active">
-            <span>📊</span> Dashboard Overview
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+            Dashboard Overview
           </a>
           <a href="/attendance.html" class="sidebar-link">
-            <span>📋</span> Attendance Roster
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="2"></rect><path d="m9 14 2 2 4-4"></path></svg>
+            Attendance Roster
           </a>
           <a href="/polls.html" class="sidebar-link">
-            <span>🗳️</span> Interactive Polls
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+            Interactive Polls
+          </a>
+          <a href="/quizzes.html" class="sidebar-link">
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
+            Quizzes &amp; Assessments
           </a>
           <a href="/doubts.html" class="sidebar-link">
-            <span>❓</span> Doubts &amp; Inquiries
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Doubts &amp; Inquiries
           </a>
           <a href="/profile.html" class="sidebar-link">
-            <span>⚙️</span> Profile &amp; Settings
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20a8 8 0 0 1 16 0"></path></svg>
+            Profile &amp; Settings
           </a>
         </nav>
       </div>
 
       <div class="sidebar-footer">
-        <p style="font-weight:700;color:var(--text-muted);">ClassPulse MVP v1.0</p>
-        <p>B.Tech CSE Project • GSS302</p>
-        <p style="font-family:var(--font-mono);font-size:0.6875rem;margin-top:0.25rem;">DB: classpulse_db</p>
+        <p style="font-weight:700;color:var(--text-muted);">ClassPulse v1.0.0</p>
+        <p>B.Tech CSE · GSS302</p>
       </div>
     </aside>
 
@@ -85,14 +84,17 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">Welcome, <span class="current-user-name">Professor</span></h1>
-          <p class="page-subtitle">Real-time classroom monitoring, student attendance rosters, and live lecture interaction.</p>
+          <p class="page-subtitle">Real-time classroom monitoring, course management, attendance windows, and live learning analytics.</p>
         </div>
-        <div style="display:flex;gap:0.75rem;">
-          <button id="open-create-session-modal" class="btn btn-primary">
-            <span>+</span> Schedule Lecture
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+          <button type="button" id="open-create-session-modal" class="btn btn-primary">
+            + Schedule Lecture
+          </button>
+          <button type="button" id="open-create-course-modal" class="btn btn-outline">
+            + New Course
           </button>
           <a href="/attendance.html" class="btn btn-secondary">
-            <span>✓</span> Take Attendance
+            Take Attendance
           </a>
         </div>
       </div>
@@ -102,40 +104,40 @@
         <div class="metric-card">
           <div class="metric-header">
             <span>Enrolled Students</span>
-            <span>👥</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
           </div>
           <div id="metric-total-students" class="metric-value">0</div>
-          <div class="metric-subtext">Verified active student cohort</div>
+          <div id="metric-courses-subtext" class="metric-subtext">Verified active student cohort</div>
         </div>
 
         <div class="metric-card">
           <div class="metric-header">
             <span>Average Attendance</span>
-            <span>📈</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
           </div>
           <div id="metric-avg-attendance" class="metric-value emerald">0%</div>
           <div class="attendance-progress-bar">
             <div id="teacher-avg-progress" class="attendance-progress-fill emerald" style="width: 0%;"></div>
           </div>
-          <div class="metric-subtext">Calculated from MySQL attendance table</div>
+          <div class="metric-subtext">Weighted cohort attendance average</div>
         </div>
 
         <div class="metric-card">
           <div class="metric-header">
-            <span>Doubt Resolution</span>
-            <span>❓</span>
+            <span>Engagement &amp; Polls</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="m9 12 2 2 4-4"></path></svg>
           </div>
           <div id="metric-doubt-resolution" class="metric-value indigo">0%</div>
-          <div class="metric-subtext">Faculty answers provided during lectures</div>
+          <div id="metric-engagement-subtext" class="metric-subtext">Doubt resolution &amp; poll participation</div>
         </div>
 
         <div class="metric-card">
           <div class="metric-header">
             <span>Active Lectures</span>
-            <span>⚡</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
           </div>
           <div id="metric-active-lectures" class="metric-value amber">0</div>
-          <div class="metric-subtext">Currently live classroom sessions</div>
+          <div id="metric-polls-subtext" class="metric-subtext">Currently live classroom sessions</div>
         </div>
       </section>
 
@@ -144,22 +146,97 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Classroom Lecture Sessions</h2>
-            <p style="font-size:0.75rem;color:var(--text-dim);margin-top:2px;">Select any session to record attendance or launch polls</p>
+            <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Manage lecture lifecycle, open student check-in windows, or launch live polls</p>
           </div>
-          <a href="/attendance.html" class="btn btn-outline btn-sm">View Full Roster</a>
+          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <div class="segmented-control" role="tablist" aria-label="Filter lecture sessions">
+              <button type="button" class="segmented-btn active" data-session-filter="all">All</button>
+              <button type="button" class="segmented-btn" data-session-filter="active">Active</button>
+              <button type="button" class="segmented-btn" data-session-filter="scheduled">Scheduled</button>
+              <button type="button" class="segmented-btn" data-session-filter="completed">Completed</button>
+            </div>
+            <a href="/attendance.html" class="btn btn-outline btn-sm">Full Roster</a>
+          </div>
         </div>
 
         <div id="dashboard-sessions-list">
-          <p class="text-dim text-center py-4">Loading sessions...</p>
+          <div class="empty-state"><p>Loading sessions...</p></div>
         </div>
       </section>
 
-      <!-- At-Risk Attendance Monitoring Table (< 75%) -->
+      <!-- Database-Driven Learning Analytics Charts -->
+      <section class="dashboard-split-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Course-Wise Attendance &amp; Engagement</h2>
+              <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Live metrics computed from attendance, polls, and doubts</p>
+            </div>
+            <span id="analytics-engagement-badge" class="badge badge-active">Engagement: 0%</span>
+          </div>
+          <div id="course-analytics-chart" class="analytics-bar-list">
+            <div class="empty-state"><p>Loading course analytics...</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Session Attendance Trends</h2>
+              <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Attendance rate and participation across recent lectures</p>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <span id="analytics-poll-rate-badge" class="badge badge-present">Poll Rate: 0%</span>
+              <span id="analytics-quiz-avg-badge" class="badge badge-active">Quiz Avg: 0%</span>
+            </div>
+          </div>
+          <div id="session-trends-chart" class="analytics-bar-list">
+            <div class="empty-state"><p>Loading session trends...</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Managed Courses -->
       <section class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title" style="color:#fbbf24;">⚠️ Attendance Risk Monitoring (&lt; 75%)</h2>
-            <p style="font-size:0.75rem;color:var(--text-dim);margin-top:2px;">Students currently below the university mandatory eligibility requirement</p>
+            <h2 class="card-title">Managed Courses</h2>
+            <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Courses assigned to faculty with live enrollment counts</p>
+          </div>
+          <button type="button" id="open-create-course-modal-secondary" class="btn btn-outline btn-sm">+ Add Course</button>
+        </div>
+        <div id="teacher-courses-grid" class="course-grid">
+          <div class="empty-state"><p>Loading courses...</p></div>
+        </div>
+      </section>
+
+      <!-- GSS302 Syllabus Mapping Tracker -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">GSS302 Syllabus Coverage &amp; Module Mapping</h2>
+            <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Track practical completion across the 3 core Web Development modules</p>
+          </div>
+          <span id="teacher-syllabus-progress-badge" class="badge badge-present">0% Completed</span>
+        </div>
+        <div class="attendance-progress-bar" style="margin-bottom:1.15rem;margin-top:0;">
+          <div id="teacher-syllabus-progress-bar" class="attendance-progress-fill emerald" style="width:0%;"></div>
+        </div>
+        <div id="teacher-syllabus-list" class="syllabus-list">
+          <div class="empty-state"><p>Loading GSS302 syllabus mapping...</p></div>
+        </div>
+      </section>
+
+      <!-- Student Roster & Risk Monitoring Table -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" style="color:#fbbf24;">Student Roster &amp; Attendance Compliance</h2>
+            <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Monitor all enrolled students or filter those below the mandatory 75% threshold</p>
+          </div>
+          <div class="segmented-control" role="tablist" aria-label="Filter student roster">
+            <button type="button" class="segmented-btn active" data-roster-filter="risk">At-Risk (&lt; 75%)</button>
+            <button type="button" class="segmented-btn" data-roster-filter="all">All Enrolled</button>
           </div>
         </div>
 
@@ -168,13 +245,15 @@
             <thead>
               <tr>
                 <th>Student Name</th>
+                <th>Roll No</th>
                 <th>Academic Email</th>
                 <th>Classes Attended</th>
-                <th>Attendance %</th>
+                <th>Polls / Doubts</th>
+                <th>Standing</th>
               </tr>
             </thead>
             <tbody id="risk-students-tbody">
-              <tr><td colspan="4" style="text-align:center;padding:1rem;">Calculating risk statistics...</td></tr>
+              <tr><td colspan="6" style="text-align:center;padding:1.25rem;color:var(--text-muted);">Calculating student roster...</td></tr>
             </tbody>
           </table>
         </div>
@@ -183,25 +262,25 @@
   </div>
 
   <!-- Create Session Modal -->
-  <div id="create-session-modal" class="modal-backdrop">
+  <div id="create-session-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 style="color:white;font-size:1.125rem;">Schedule Classroom Lecture</h3>
-        <button id="close-create-session-modal" class="modal-close">&times;</button>
+        <h3 id="schedule-modal-title" style="color:white;font-size:1.125rem;">Schedule Classroom Lecture</h3>
+        <button type="button" id="close-create-session-modal" class="modal-close" aria-label="Close modal">&times;</button>
       </div>
       <form id="create-session-form">
         <div class="form-group">
           <label for="session-title" class="form-label">Lecture Topic / Title</label>
-          <input type="text" id="session-title" class="form-input" placeholder="e.g. Graph Neural Networks & Message Passing" required>
+          <input type="text" id="session-title" class="form-input" placeholder="e.g. Graph Neural Networks &amp; Message Passing" required>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+        <div class="form-row-2">
           <div class="form-group">
             <label for="session-course-code" class="form-label">Course Code</label>
             <select id="session-course-code" class="form-select">
               <option value="CS402-AI">CS402-AI (Artificial Intelligence)</option>
               <option value="CS301-DB">CS301-DB (Database Systems)</option>
-              <option value="CS405-DS">CS405-DS (Distributed Systems)</option>
+              <option value="GSS302">GSS302 (Web Development Fundamentals)</option>
               <option value="CS303-OS">CS303-OS (Operating Systems)</option>
             </select>
           </div>
@@ -213,13 +292,145 @@
         </div>
 
         <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.5rem;">
-          <button type="button" class="btn btn-secondary" onclick="document.getElementById('create-session-modal').classList.remove('open')">Cancel</button>
+          <button type="button" id="cancel-create-session-modal" class="btn btn-secondary">Cancel</button>
           <button type="submit" class="btn btn-primary">Schedule Lecture</button>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- Create Course Modal -->
+  <div id="create-course-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="course-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="course-modal-title" style="color:white;font-size:1.125rem;">Create Academic Course</h3>
+        <button type="button" id="close-create-course-modal" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="create-course-form">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="course-code-input" class="form-label">Course Code</label>
+            <input type="text" id="course-code-input" class="form-input" placeholder="e.g. CS408-ML" required>
+          </div>
+          <div class="form-group">
+            <label for="course-semester-input" class="form-label">Semester</label>
+            <input type="text" id="course-semester-input" class="form-input" value="Semester 6" placeholder="Semester 6">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="course-title-input" class="form-label">Course Title</label>
+          <input type="text" id="course-title-input" class="form-input" placeholder="e.g. Machine Learning Systems" required>
+        </div>
+
+        <div class="form-group">
+          <label for="course-dept-input" class="form-label">Department</label>
+          <input type="text" id="course-dept-input" class="form-input" value="Computer Science &amp; Engineering">
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.5rem;">
+          <button type="button" id="cancel-create-course-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Course Modal -->
+  <div id="edit-course-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-course-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="edit-course-modal-title" style="color:white;font-size:1.125rem;">Edit Course Details</h3>
+        <button type="button" id="close-edit-course-modal" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="edit-course-form">
+        <input type="hidden" id="edit-course-id">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="edit-course-code" class="form-label">Course Code (Fixed)</label>
+            <input type="text" id="edit-course-code" class="form-input" disabled style="opacity:0.7;">
+          </div>
+          <div class="form-group">
+            <label for="edit-course-semester" class="form-label">Semester</label>
+            <input type="text" id="edit-course-semester" class="form-input" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-course-title" class="form-label">Course Title</label>
+          <input type="text" id="edit-course-title" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-course-dept" class="form-label">Department</label>
+          <input type="text" id="edit-course-dept" class="form-input" required>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.5rem;">
+          <button type="button" id="cancel-edit-course-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Course Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Course Enrolled Students Modal -->
+  <div id="course-students-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="course-students-modal-title">
+    <div class="modal-box" style="max-width:680px;max-height:86vh;overflow-y:auto;">
+      <div class="modal-header">
+        <div>
+          <h3 id="course-students-modal-title" style="color:white;font-size:1.125rem;">Enrolled Course Roster</h3>
+          <p id="course-students-modal-subtitle" style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;"></p>
+        </div>
+        <button type="button" id="close-course-students-modal" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Roll No</th>
+              <th>Email</th>
+              <th style="text-align:right;">Attendance</th>
+            </tr>
+          </thead>
+          <tbody id="course-students-tbody">
+            <tr><td colspan="4" style="text-align:center;padding:1.25rem;color:var(--text-muted);">Loading enrolled students...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Session Modal -->
+  <div id="edit-session-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-session-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="edit-session-modal-title" style="color:white;font-size:1.125rem;">Edit Lecture Session</h3>
+        <button type="button" id="close-edit-session-modal" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="edit-session-form">
+        <input type="hidden" id="edit-session-id">
+        <div class="form-group">
+          <label for="edit-session-title" class="form-label">Lecture Topic / Title</label>
+          <input type="text" id="edit-session-title" class="form-input" required>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="edit-session-course-code" class="form-label">Course Code</label>
+            <select id="edit-session-course-code" class="form-select"></select>
+          </div>
+          <div class="form-group">
+            <label for="edit-session-datetime" class="form-label">Scheduled Date &amp; Time</label>
+            <input type="datetime-local" id="edit-session-datetime" class="form-input" required>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.5rem;">
+          <button type="button" id="cancel-edit-session-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Lecture Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/dashboard.js"></script>
 </body>

@@ -9,71 +9,166 @@
 </head>
 <body style="justify-content:center;align-items:center;padding:2rem 1rem;min-height:100vh;overflow-y:auto;background:radial-gradient(circle at 50% 20%, #064e3b, var(--bg-primary) 70%);">
 
-  <main style="width:100%;max-width:480px;padding:1.5rem;">
+  <main style="width:100%;max-width:500px;padding:1.25rem;">
     <!-- Brand Header -->
-    <div style="text-align:center;margin-bottom:1.5rem;">
+    <div style="text-align:center;margin-bottom:1.35rem;">
       <a href="/index.html" class="brand-logo" style="justify-content:center;margin-bottom:0.75rem;">
-        <div class="brand-icon" style="background:linear-gradient(135deg, var(--accent-emerald), #059669);">CP</div>
+        <div class="brand-icon" style="background:linear-gradient(135deg, var(--accent-emerald), #059669);" aria-hidden="true">CP</div>
         <span class="brand-text">ClassPulse</span>
       </a>
       <h1 style="font-size:1.5rem;color:white;">Student Enrollment</h1>
-      <p style="font-size:0.8125rem;">Register your student identity for lecture engagement and attendance</p>
+      <p style="font-size:0.84rem;margin-top:0.25rem;">Verify your university email with a 6-digit OTP to activate your student portal</p>
+    </div>
+
+    <!-- 3-Step Registration Progress -->
+    <div class="auth-stepper" aria-label="Registration progress">
+      <div id="step-indicator-1" class="auth-step-item active">
+        <span class="auth-step-num">1</span>
+        <span>Details</span>
+      </div>
+      <div id="step-indicator-2" class="auth-step-item">
+        <span class="auth-step-num">2</span>
+        <span>Email OTP</span>
+      </div>
+      <div id="step-indicator-3" class="auth-step-item">
+        <span class="auth-step-num">3</span>
+        <span>Activated</span>
+      </div>
     </div>
 
     <!-- Institutional Policy Notice -->
-    <div class="alert alert-info" style="margin-bottom:1.25rem;">
-      <span>🛡️ <strong>Institutional Policy:</strong> Self-registration is strictly restricted to Student accounts. Faculty credentials must be provisioned directly in the academic MySQL database.</span>
+    <div id="policy-notice" class="alert alert-info" style="margin-bottom:1.25rem;">
+      <span><strong>Institutional Policy:</strong> Public self-enrollment creates verified <strong>student</strong> accounts only. Faculty accounts are provisioned via authorized single-use institutional invitations.</span>
     </div>
 
     <!-- Registration Card -->
     <div class="card" style="padding:2rem;">
-      <div id="auth-alert" class="alert" style="display:none;"></div>
+      <div id="auth-alert" class="alert" role="alert" style="display:none;margin-bottom:1rem;"></div>
 
-      <form id="register-form">
-        <div class="form-group">
-          <label for="name" class="form-label">Full Name</label>
-          <input type="text" id="name" class="form-input" placeholder="e.g. Ananya Sen" required autocomplete="name">
-        </div>
-
-        <div class="form-group">
-          <label for="email" class="form-label">Student University Email</label>
-          <input type="email" id="email" class="form-input" placeholder="e.g. ananya.sen@student.edu" required autocomplete="email">
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+      <!-- SCREEN 1: REGISTRATION FORM -->
+      <section id="screen-register">
+        <form id="register-form" novalidate>
           <div class="form-group">
-            <label for="roll_no" class="form-label">Roll Number</label>
-            <input type="text" id="roll_no" class="form-input" placeholder="e.g. 21BCSE150">
+            <label for="name" class="form-label">Full Name</label>
+            <input type="text" id="name" class="form-input" placeholder="e.g. Ananya Sen" required autocomplete="name">
           </div>
 
           <div class="form-group">
-            <label for="department" class="form-label">Department</label>
-            <select id="department" class="form-select">
-              <option value="CSE (AI/ML)">CSE (AI/ML)</option>
-              <option value="CSE (Core)">CSE (Core)</option>
-              <option value="Information Tech">Information Tech</option>
-            </select>
+            <label for="email" class="form-label">University Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="e.g. ananya.sen@university.edu" required autocomplete="email">
           </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="roll_no" class="form-label">Student Roll Number</label>
+              <input type="text" id="roll_no" class="form-input" placeholder="e.g. 21BCSE150" required autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label for="department" class="form-label">Department</label>
+              <select id="department" class="form-select">
+                <option value="CSE (AI/ML)">CSE (AI/ML)</option>
+                <option value="CSE (Core)">CSE (Core)</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Electronics & Communication">Electronics &amp; Communication</option>
+                <option value="Data Science">Data Science</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="password-field-wrap">
+              <input type="password" id="password" class="form-input" placeholder="Create a strong password" required minlength="8" autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-toggle-password="password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <div class="password-rules" id="register-password-rules" aria-live="polite">
+              <span class="password-rule" data-rule="length">&#9675; 8+ characters</span>
+              <span class="password-rule" data-rule="upper">&#9675; 1 uppercase (A–Z)</span>
+              <span class="password-rule" data-rule="lower">&#9675; 1 lowercase (a–z)</span>
+              <span class="password-rule" data-rule="digit">&#9675; 1 number (0–9)</span>
+              <span class="password-rule" data-rule="special">&#9675; 1 special (@#$!%)</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm_password" class="form-label">Confirm Password</label>
+            <div class="password-field-wrap">
+              <input type="password" id="confirm_password" class="form-input" placeholder="Re-enter your password" required minlength="8" autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-toggle-password="confirm_password" aria-label="Show confirm password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="register-submit-btn" class="btn btn-emerald" style="width:100%;margin-top:0.5rem;">
+            Send 6-Digit Verification Code
+          </button>
+        </form>
+
+        <div style="text-align:center;margin-top:1.5rem;font-size:0.8125rem;color:var(--text-muted);">
+          Already have a verified account? <a href="/login.html" style="font-weight:600;color:#34d399;">Sign In</a>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: EMAIL OTP VERIFICATION -->
+      <section id="screen-otp" style="display:none;" aria-live="polite">
+        <div style="text-align:center;margin-bottom:1rem;">
+          <h2 style="font-size:1.2rem;color:#ffffff;margin-bottom:0.35rem;">Verify Your Email Address</h2>
+          <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.55;">
+            We sent a 6-digit one-time verification code to<br>
+            <strong id="otp-target-email" style="color:#34d399;word-break:break-all;"></strong>
+          </p>
         </div>
 
-        <div class="form-group">
-          <label for="password" class="form-label">Password (min 6 characters)</label>
-          <input type="password" id="password" class="form-input" placeholder="Create a secure password" required minlength="6" autocomplete="new-password">
+        <form id="otp-verify-form" novalidate>
+          <div class="otp-inputs-grid" id="register-otp-grid" role="group" aria-label="6-digit verification code">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input" aria-label="OTP digit 1" autocomplete="one-time-code">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input" aria-label="OTP digit 2">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input" aria-label="OTP digit 3">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input" aria-label="OTP digit 4">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input" aria-label="OTP digit 5">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-input" aria-label="OTP digit 6">
+          </div>
+
+          <div class="otp-meta-bar">
+            <span>Code expires in <span id="otp-expiry-countdown" class="otp-timer-value">05:00</span></span>
+            <button type="button" id="resend-otp-btn" class="auth-link-btn" style="color:#34d399;" disabled>
+              Resend OTP (60s)
+            </button>
+          </div>
+
+          <button type="submit" id="otp-verify-submit-btn" class="btn btn-emerald" style="width:100%;">
+            Verify Email &amp; Activate Account
+          </button>
+        </form>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.25rem;font-size:0.8rem;color:var(--text-muted);flex-wrap:wrap;gap:0.5rem;">
+          <button type="button" id="back-to-register-btn" class="auth-link-btn" style="color:var(--text-muted);">
+            &larr; Use a different email
+          </button>
+          <span>Check spam folder if not received</span>
         </div>
+      </section>
 
-        <div class="form-group">
-          <label for="confirm_password" class="form-label">Confirm Password</label>
-          <input type="password" id="confirm_password" class="form-input" placeholder="Re-enter your password" required minlength="6" autocomplete="new-password">
+      <!-- SCREEN 3: EMAIL VERIFIED SUCCESS -->
+      <section id="screen-verified" style="display:none;text-align:center;" aria-live="polite">
+        <div class="verified-badge-circle" aria-hidden="true">&#10003;</div>
+        <h2 style="font-size:1.3rem;color:#ffffff;margin-bottom:0.45rem;">Email Verified Successfully</h2>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.25rem;">
+          Your ClassPulse student account (<strong id="verified-user-email" style="color:#ecfdf5;"></strong>) is now verified and active.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:0.65rem;">
+          <a href="/student-dashboard.html" class="btn btn-emerald" style="width:100%;justify-content:center;">
+            Continue to Student Dashboard
+          </a>
+          <a href="/login.html" class="btn btn-secondary" style="width:100%;justify-content:center;">
+            Go to Sign In
+          </a>
         </div>
+      </section>
+    </div>
 
-        <button type="submit" class="btn btn-primary" style="width:100%;background-color:var(--accent-emerald);margin-top:0.5rem;">
-          Complete Student Registration
-        </button>
-      </form>
-
-      <div style="text-align:center;margin-top:1.5rem;font-size:0.8125rem;color:var(--text-muted);">
-        Already registered? <a href="/login.html" style="font-weight:600;color:var(--accent-emerald);">Sign In</a>
-      </div>
+    <div style="text-align:center;margin-top:1rem;font-size:0.75rem;color:var(--text-dim);">
+      <a href="/index.html" style="color:var(--text-muted);">Return to Home</a> · ClassPulse · GSS302
     </div>
   </main>
 

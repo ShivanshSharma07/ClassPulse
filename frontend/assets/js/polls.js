@@ -1,7 +1,11 @@
 /**
- * ClassPulse — Polls & Interactive Engagement (Vanilla JS)
- * Course: GSS302 Web Development Fundamentals (DOM & Calculations)
+ * ClassPulse — Polls & Interactive Engagement Controller (Vanilla ES6+)
+ * Supports 2-6 options, Close/Reopen/Delete polls, duplicate-vote rejection,
+ * and live Socket.IO real-time updates without page reload.
  */
+
+let activePollSessionId = null;
+let pollSocket = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
   const user = getCurrentUser();
@@ -12,7 +16,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const isTeacher = user.role === 'teacher';
   const sessionSelect = document.getElementById('poll-session-select');
-  const pollsContainer = document.getElementById('polls-container');
   const teacherActions = document.getElementById('teacher-poll-actions');
 
   if (teacherActions) {
@@ -24,77 +27,154 @@ document.addEventListener('DOMContentLoaded', async () => {
     overviewLink.href = isTeacher ? '/teacher-dashboard.html' : '/student-dashboard.html';
   }
 
-  // Load Sessions
   const sessRes = await apiFetch('/sessions');
   const sessions = sessRes.sessions || [];
 
   if (sessionSelect) {
     sessionSelect.innerHTML = '';
-    sessions.forEach((s) => {
+    if (sessions.length === 0) {
       const opt = document.createElement('option');
-      opt.value = s.id;
-      opt.textContent = `[${s.course_code}] ${s.title}`;
+      opt.value = '';
+      opt.textContent = 'No lecture sessions available';
       sessionSelect.appendChild(opt);
-    });
+    } else {
+      sessions.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = `[${s.course_code}] ${s.title}`;
+        sessionSelect.appendChild(opt);
+      });
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const paramSessId = urlParams.get('session');
-    if (paramSessId) {
-      sessionSelect.value = paramSessId;
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramSessId = urlParams.get('session');
+      if (paramSessId && sessions.some((s) => String(s.id) === String(paramSessId))) {
+        sessionSelect.value = paramSessId;
+      }
     }
 
     sessionSelect.addEventListener('change', () => {
-      loadPolls(sessionSelect.value);
+      if (sessionSelect.value) {
+        activePollSessionId = sessionSelect.value;
+        if (pollSocket) pollSocket.joinSession(activePollSessionId);
+        loadPolls(activePollSessionId);
+      }
     });
   }
 
   if (sessions.length > 0) {
-    const initialId = sessionSelect ? sessionSelect.value : sessions[0].id;
-    loadPolls(initialId);
+    activePollSessionId = sessionSelect ? sessionSelect.value : sessions[0].id;
+    await loadPolls(activePollSessionId);
+  } else {
+    const container = document.getElementById('polls-container');
+    if (container) {
+      container.innerHTML =
+        '<div class="card empty-state"><h4>No sessions available</h4><p>Polls will appear once a classroom session is scheduled.</p></div>';
+    }
   }
 
-  // Teacher Create Poll Modal
+  // Real-Time Socket.IO Sync for Polls
+  const handlePollRealtime = (payload) => {
+    if (!activePollSessionId) return;
+    if (!payload || !payload.sessionId || String(payload.sessionId) === String(activePollSessionId)) {
+      loadPolls(activePollSessionId, true);
+    }
+  };
+
+  pollSocket = connectRealtime(activePollSessionId, {
+    'poll:created': handlePollRealtime,
+    'poll:updated': handlePollRealtime,
+    'poll:deleted': handlePollRealtime,
+  });
+
+  // Teacher Create Poll Modal & Dynamic Options (up to 6)
   const createPollBtn = document.getElementById('open-create-poll-btn');
   const modal = document.getElementById('create-poll-modal');
   const closeBtn = document.getElementById('close-create-poll-modal');
+  const cancelBtn = document.getElementById('cancel-create-poll-modal');
   const pollForm = document.getElementById('create-poll-form');
+  const addOptionBtn = document.getElementById('add-poll-option-btn');
+  const optionsWrapper = document.getElementById('poll-options-inputs');
+
+  const closeModal = () => {
+    if (modal) modal.classList.remove('open');
+  };
 
   if (createPollBtn && modal) {
     createPollBtn.addEventListener('click', () => modal.classList.add('open'));
   }
 
-  if (closeBtn && modal) {
-    closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+  }
+
+  if (addOptionBtn && optionsWrapper) {
+    addOptionBtn.addEventListener('click', () => {
+      const existing = optionsWrapper.querySelectorAll('.poll-opt-input').length;
+      if (existing >= 6) {
+        showToast('Maximum 6 options allowed per poll.', 'info');
+        return;
+      }
+      const nextNum = existing + 1;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.id = `poll-opt-${nextNum}`;
+      input.className = 'form-input poll-opt-input';
+      input.placeholder = `Option ${nextNum} (Optional)`;
+      input.style.marginBottom = '0.5rem';
+      optionsWrapper.appendChild(input);
+      input.focus();
+    });
   }
 
   if (pollForm) {
     pollForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const question = document.getElementById('poll-question').value.trim();
-      const opt1 = document.getElementById('poll-opt-1').value.trim();
-      const opt2 = document.getElementById('poll-opt-2').value.trim();
-      const opt3 = document.getElementById('poll-opt-3').value.trim();
-      const opt4 = document.getElementById('poll-opt-4').value.trim();
+      const optionInputs = Array.from(document.querySelectorAll('.poll-opt-input'));
+      const options = [...new Set(optionInputs.map((el) => el.value.trim()).filter((o) => o.length > 0))];
 
-      const options = [opt1, opt2, opt3, opt4].filter((o) => o.length > 0);
-
-      if (options.length < 2) {
-        showToast('At least 2 choices are required.', 'error');
+      if (question.length < 5) {
+        showToast('Poll question must be at least 5 characters.', 'error');
         return;
       }
 
-      const sessionId = sessionSelect ? sessionSelect.value : sessions[0].id;
+      if (options.length < 2) {
+        showToast('Please provide at least 2 distinct options.', 'error');
+        return;
+      }
+
+      const sessionId = sessionSelect ? sessionSelect.value : '';
+      if (!sessionId) {
+        showToast('Please select a session first.', 'error');
+        return;
+      }
+
+      const submitBtn = pollForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Publishing...';
 
       const res = await apiFetch(`/polls/session/${sessionId}`, {
         method: 'POST',
         body: JSON.stringify({ question, options }),
       });
 
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+
       if (res.success) {
-        showToast('Poll published to students!', 'success');
-        modal.classList.remove('open');
+        showToast('Poll published to students in real time.', 'success');
+        closeModal();
         pollForm.reset();
-        loadPolls(sessionId);
+        await loadPolls(sessionId);
       } else {
         showToast(res.error || 'Failed to create poll', 'error');
       }
@@ -102,18 +182,23 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
-async function loadPolls(sessionId) {
+async function loadPolls(sessionId, silent = false) {
   const container = document.getElementById('polls-container');
   if (!container) return;
 
   const user = getCurrentUser();
   const isTeacher = user && user.role === 'teacher';
 
-  container.innerHTML = '<p class="text-dim text-center py-4">Loading classroom polls...</p>';
+  if (!silent) {
+    container.innerHTML =
+      '<div class="card empty-state"><p>Loading classroom polls...</p></div>';
+  }
 
   const res = await apiFetch(`/polls/session/${sessionId}`);
   if (!res.success) {
-    container.innerHTML = `<p style="color:#fb7185;text-align:center;">${res.error || 'Failed to load polls'}</p>`;
+    container.innerHTML = `<div class="card empty-state"><p style="color:#fb7185;">${escapeHtml(
+      res.error || 'Failed to load polls'
+    )}</p></div>`;
     return;
   }
 
@@ -122,9 +207,13 @@ async function loadPolls(sessionId) {
 
   if (polls.length === 0) {
     container.innerHTML = `
-      <div class="card text-center" style="padding:3rem 1rem;">
-        <h4 style="color:white;margin-bottom:0.5rem;">No active polls in this session</h4>
-        <p class="text-dim">${isTeacher ? 'Click "Create New Poll" to launch an interactive question.' : 'The instructor has not posted a poll for this lecture yet.'}</p>
+      <div class="card empty-state">
+        <h4>No polls in this session</h4>
+        <p>${
+          isTeacher
+            ? 'Click "Create New Poll" to launch an interactive concept check.'
+            : 'The instructor has not posted a poll for this lecture yet.'
+        }</p>
       </div>
     `;
     return;
@@ -136,7 +225,7 @@ async function loadPolls(sessionId) {
 
     const statusBadge = poll.is_active
       ? '<span class="badge badge-present">Active</span>'
-      : '<span class="badge" style="background:#334155;color:#94a3b8;">Closed</span>';
+      : '<span class="badge badge-neutral">Closed</span>';
 
     let optionsHtml = '';
     poll.breakdown.forEach((item) => {
@@ -147,13 +236,21 @@ async function loadPolls(sessionId) {
         <div class="poll-option-item ${isUserChoice ? 'user-voted' : ''}">
           <div class="poll-option-fill" style="width: ${item.percentage}%;"></div>
           <div class="poll-option-content">
-            <div style="display:flex;align-items:center;gap:0.75rem;">
-              ${canVote ? `<button class="btn btn-primary btn-sm vote-btn" data-poll-id="${poll.id}" data-option="${escapeHtml(item.option)}">Vote</button>` : ''}
-              <span style="font-weight:${isUserChoice ? '700' : '500'};color:${isUserChoice ? 'var(--primary-light)' : 'white'};">
-                ${escapeHtml(item.option)} ${isUserChoice ? '✓ (Your Vote)' : ''}
+            <div style="display:flex;align-items:center;gap:0.75rem;min-width:0;">
+              ${
+                canVote
+                  ? `<button type="button" class="btn btn-primary btn-xs vote-btn" data-poll-id="${poll.id}" data-option="${escapeHtml(
+                      item.option
+                    )}">Vote</button>`
+                  : ''
+              }
+              <span style="font-weight:${isUserChoice ? '700' : '500'};color:${
+        isUserChoice ? '#a5b4fc' : 'white'
+      };">
+                ${escapeHtml(item.option)}${isUserChoice ? ' (Your Vote)' : ''}
               </span>
             </div>
-            <span style="font-family:var(--font-mono);color:var(--text-muted);font-weight:600;">
+            <span class="tabular-nums" style="font-family:var(--font-mono);color:var(--text-muted);font-weight:600;white-space:nowrap;">
               ${item.votes} (${item.percentage}%)
             </span>
           </div>
@@ -161,63 +258,97 @@ async function loadPolls(sessionId) {
       `;
     });
 
-    const closeBtnHtml = isTeacher && poll.is_active
-      ? `<button class="btn btn-outline btn-sm close-poll-btn" data-poll-id="${poll.id}">End Poll</button>`
+    const teacherControlsHtml = isTeacher
+      ? `<div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn ${poll.is_active ? 'btn-outline' : 'btn-emerald'} btn-xs toggle-poll-status-btn" data-poll-id="${poll.id}" data-next-active="${!poll.is_active}">
+            ${poll.is_active ? 'End Poll' : 'Reopen Poll'}
+          </button>
+          <button type="button" class="btn btn-danger btn-xs delete-poll-btn" data-poll-id="${poll.id}">Delete</button>
+        </div>`
       : '';
 
     card.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-        <div style="display:flex;align-items:center;gap:0.5rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:0.65rem;">
           ${statusBadge}
-          <span style="font-size:0.75rem;color:var(--text-dim);">${poll.total_votes} total response${poll.total_votes !== 1 ? 's' : ''}</span>
+          <span class="tabular-nums" style="font-size:0.78rem;color:var(--text-muted);">${poll.total_votes} response${
+      poll.total_votes !== 1 ? 's' : ''
+    }</span>
         </div>
-        ${closeBtnHtml}
+        ${teacherControlsHtml}
       </div>
-      <h3 style="font-size:1.05rem;color:white;margin-bottom:1.25rem;">${escapeHtml(poll.question)}</h3>
+      <h3 style="font-size:1.05rem;color:white;margin-bottom:1.1rem;">${escapeHtml(poll.question)}</h3>
       <div class="poll-options-list">
         ${optionsHtml}
       </div>
     `;
 
-    // Attach vote listeners
     card.querySelectorAll('.vote-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const pollId = btn.getAttribute('data-poll-id');
         const opt = btn.getAttribute('data-option');
+        btn.disabled = true;
         const voteRes = await apiFetch(`/polls/${pollId}/respond`, {
           method: 'POST',
           body: JSON.stringify({ response: opt }),
         });
+        btn.disabled = false;
         if (voteRes.success) {
-          showToast('Vote recorded successfully!', 'success');
-          loadPolls(sessionId);
+          showToast('Vote recorded successfully.', 'success');
+          await loadPolls(sessionId);
         } else {
           showToast(voteRes.error || 'Vote submission failed', 'error');
         }
       });
     });
 
-    // Attach close listener
-    const closeBtn = card.querySelector('.close-poll-btn');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', async () => {
-        const pollId = closeBtn.getAttribute('data-poll-id');
-        await apiFetch(`/polls/${pollId}/close`, { method: 'PATCH' });
-        showToast('Poll closed.', 'info');
-        loadPolls(sessionId);
+    const toggleBtn = card.querySelector('.toggle-poll-status-btn');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', async () => {
+        const pollId = toggleBtn.getAttribute('data-poll-id');
+        const nextActive = toggleBtn.getAttribute('data-next-active') === 'true';
+        toggleBtn.disabled = true;
+        const statusRes = await apiFetch(`/polls/${pollId}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ is_active: nextActive }),
+        });
+        toggleBtn.disabled = false;
+        if (statusRes.success) {
+          showToast(statusRes.message || 'Poll updated.', 'info');
+          await loadPolls(sessionId);
+        } else {
+          showToast(statusRes.error || 'Failed to update poll', 'error');
+        }
+      });
+    }
+
+    const delBtn = card.querySelector('.delete-poll-btn');
+    if (delBtn) {
+      delBtn.addEventListener('click', async () => {
+        if (delBtn.getAttribute('data-armed') !== 'true') {
+          delBtn.setAttribute('data-armed', 'true');
+          delBtn.textContent = 'Confirm Delete';
+          setTimeout(() => {
+            if (delBtn.isConnected) {
+              delBtn.removeAttribute('data-armed');
+              delBtn.textContent = 'Delete';
+            }
+          }, 4000);
+          return;
+        }
+        const pollId = delBtn.getAttribute('data-poll-id');
+        delBtn.disabled = true;
+        const delRes = await apiFetch(`/polls/${pollId}`, { method: 'DELETE' });
+        if (delRes.success) {
+          showToast('Poll deleted.', 'info');
+          await loadPolls(sessionId);
+        } else {
+          delBtn.disabled = false;
+          showToast(delRes.error || 'Failed to delete poll', 'error');
+        }
       });
     }
 
     container.appendChild(card);
   });
-}
-
-function escapeHtml(str) {
-  if (!str) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
 }

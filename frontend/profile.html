@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile & Settings — ClassPulse</title>
+  <title>Profile &amp; Settings — ClassPulse</title>
   <link rel="stylesheet" href="/assets/css/styles.css">
   <link rel="stylesheet" href="/assets/css/dashboard.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
@@ -12,19 +12,16 @@
   <!-- Top Navbar -->
   <header class="navbar">
     <div class="container nav-content">
-      <a href="/index.html" class="brand-logo">
-        <div class="brand-icon">CP</div>
-        <div>
-          <span class="brand-text">ClassPulse</span>
-          <span class="brand-badge">User Settings</span>
-        </div>
+      <a href="/index.html" class="brand-logo" data-link="dashboard">
+        <div class="brand-icon" aria-hidden="true">CP</div>
+        <span class="brand-text">ClassPulse</span>
+        <span class="brand-subtitle hidden-mobile">Account Settings</span>
       </a>
 
-      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-      <div style="display:flex;align-items:center;gap:1rem;">
-        <span id="db-status-badge" class="badge badge-late">DB: Checking...</span>
-        <button class="btn btn-secondary btn-sm" data-action="logout">Sign Out</button>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="logout">Sign Out</button>
       </div>
     </div>
   </header>
@@ -39,28 +36,37 @@
           <span class="portal-role-badge current-user-role">Role</span>
         </div>
 
-        <nav class="sidebar-nav">
+        <nav class="sidebar-nav" aria-label="Portal Navigation">
           <a href="/student-dashboard.html" class="sidebar-link" id="overview-link">
-            <span>📊</span> Dashboard Overview
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+            Dashboard Overview
           </a>
           <a href="/attendance.html" class="sidebar-link">
-            <span>📋</span> Attendance Records
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="2"></rect><path d="m9 14 2 2 4-4"></path></svg>
+            Attendance Records
           </a>
           <a href="/polls.html" class="sidebar-link">
-            <span>🗳️</span> Interactive Polls
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+            Interactive Polls
+          </a>
+          <a href="/quizzes.html" class="sidebar-link">
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
+            Quizzes &amp; Assessments
           </a>
           <a href="/doubts.html" class="sidebar-link">
-            <span>❓</span> Doubts &amp; Inquiries
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Doubts &amp; Inquiries
           </a>
           <a href="/profile.html" class="sidebar-link active">
-            <span>⚙️</span> Profile &amp; Settings
+            <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20a8 8 0 0 1 16 0"></path></svg>
+            Profile &amp; Settings
           </a>
         </nav>
       </div>
 
       <div class="sidebar-footer">
-        <p style="font-weight:700;color:var(--text-muted);">ClassPulse</p>
-        <p style="font-size:0.6875rem;">Account Management</p>
+        <p style="font-weight:700;color:var(--text-muted);">ClassPulse v1.0.0</p>
+        <p>Account Management</p>
       </div>
     </aside>
 
@@ -90,7 +96,7 @@
               <input type="email" id="profile-email" class="form-input" disabled style="opacity:0.7;cursor:not-allowed;">
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-row-2">
               <div class="form-group">
                 <label for="profile-role" class="form-label">Institutional Role</label>
                 <input type="text" id="profile-role" class="form-input" disabled style="opacity:0.7;cursor:not-allowed;">
@@ -104,11 +110,11 @@
 
             <div class="form-group">
               <label for="profile-department" class="form-label">Academic Department</label>
-              <input type="text" id="profile-department" class="form-input" placeholder="e.g. Computer Science & Engineering">
+              <input type="text" id="profile-department" class="form-input" placeholder="e.g. Computer Science &amp; Engineering">
             </div>
 
             <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.5rem;">
-              <button type="button" class="btn btn-secondary" onclick="window.history.back()">Cancel</button>
+              <a href="/student-dashboard.html" data-link="dashboard" class="btn btn-secondary">Back to Dashboard</a>
               <button type="submit" class="btn btn-primary">Save Changes</button>
             </div>
           </form>
@@ -116,14 +122,43 @@
 
         <!-- Viva Demonstration Switching Card -->
         <div class="card">
-          <h3 class="card-title" style="margin-bottom:0.75rem;font-size:1.05rem;">Faculty Viva Role Switcher</h3>
+          <h3 class="card-title" style="margin-bottom:0.65rem;font-size:1.05rem;">Faculty Viva Role Switcher</h3>
           <p style="font-size:0.8125rem;color:var(--text-dim);margin-bottom:1rem;">
             Quickly switch between pre-seeded personas for evaluation and demonstration:
           </p>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-            <button class="btn btn-secondary btn-sm" data-demo-role="teacher">👨‍🏫 Dr. Sharma (Faculty)</button>
-            <button class="btn btn-secondary btn-sm" data-demo-role="student1">👩‍🎓 Priya Patel (Student &gt;90%)</button>
-            <button class="btn btn-secondary btn-sm" data-demo-role="student2">👨‍🎓 Rahul Verma (Student)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-role="teacher">Dr. Rajesh Sharma (Faculty)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-role="student1">Priya Patel (Student &gt;90%)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-role="student2">Rahul Verma (Student)</button>
+          </div>
+        </div>
+
+        <!-- Protected Faculty Diagnostics Card (Visible to Faculty Accounts Only) -->
+        <div id="faculty-diagnostics-panel" class="card" style="display:none;">
+          <div class="card-header" style="margin-bottom:1rem;">
+            <div>
+              <h3 class="card-title" style="font-size:1.05rem;">System Diagnostics</h3>
+              <p style="font-size:0.78rem;color:var(--text-dim);margin-top:2px;">Protected health readout available to faculty administrators</p>
+            </div>
+            <button type="button" id="diag-refresh-btn" class="btn btn-outline btn-xs">Refresh</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:1rem;">
+            <div>
+              <span style="font-size:0.72rem;color:var(--text-dim);display:block;margin-bottom:0.2rem;">API Service</span>
+              <span id="diag-backend-status" class="status-indicator checking"><span class="status-dot" aria-hidden="true"></span><span>Checking...</span></span>
+            </div>
+            <div>
+              <span style="font-size:0.72rem;color:var(--text-dim);display:block;margin-bottom:0.2rem;">Database Engine</span>
+              <span id="diag-mysql-status" class="status-indicator checking"><span class="status-dot" aria-hidden="true"></span><span>Checking...</span></span>
+            </div>
+            <div>
+              <span style="font-size:0.72rem;color:var(--text-dim);display:block;margin-bottom:0.2rem;">Environment</span>
+              <span id="diag-environment" style="font-size:0.84rem;font-weight:600;color:#ffffff;">Checking...</span>
+            </div>
+            <div>
+              <span style="font-size:0.72rem;color:var(--text-dim);display:block;margin-bottom:0.2rem;">Release</span>
+              <span id="diag-version" style="font-size:0.84rem;font-family:var(--font-mono);color:var(--text-secondary);">v1.0.0</span>
+            </div>
           </div>
         </div>
       </div>
@@ -131,50 +166,6 @@
   </div>
 
   <script src="/assets/js/app.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-      const user = getCurrentUser();
-      if (!user) {
-        window.location.href = '/login.html';
-        return;
-      }
-
-      if (user.role === 'teacher') {
-        document.getElementById('overview-link').href = '/teacher-dashboard.html';
-      }
-
-      // Populate Form Fields
-      document.getElementById('profile-name').value = user.name || '';
-      document.getElementById('profile-email').value = user.email || '';
-      document.getElementById('profile-role').value = user.role ? user.role.toUpperCase() : '';
-      document.getElementById('profile-roll-no').value = user.roll_no || (user.role === 'teacher' ? 'FAC-CSE-042' : '21BCSE104');
-      document.getElementById('profile-department').value = user.department || 'Computer Science & Engineering (AI/ML)';
-
-      // Handle Profile Update Submission
-      const form = document.getElementById('profile-form');
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const updatedName = document.getElementById('profile-name').value.trim();
-        const updatedRoll = document.getElementById('profile-roll-no').value.trim();
-        const updatedDept = document.getElementById('profile-department').value.trim();
-
-        const res = await apiFetch('/auth/profile', {
-          method: 'PUT',
-          body: JSON.stringify({
-            name: updatedName,
-            roll_no: updatedRoll,
-            department: updatedDept,
-          }),
-        });
-
-        if (res.success) {
-          saveAuth(getToken(), res.user);
-          showToast('Profile updated successfully!', 'success');
-        } else {
-          showToast(res.error || 'Failed to update profile', 'error');
-        }
-      });
-    });
-  </script>
+  <script src="/assets/js/profile.js"></script>
 </body>
 </html>

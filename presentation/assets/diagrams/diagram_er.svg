@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="510" viewBox="0 0 1220 510">
+  <defs>
+    <linearGradient id="erBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A1020"/>
+      <stop offset="100%" stop-color="#0E162B"/>
+    </linearGradient>
+    <marker id="fkDot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+      <circle cx="5" cy="5" r="3.5" fill="#60A5FA"/>
+    </marker>
+    <marker id="fkArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+  </defs>
+
+  <rect width="1220" height="510" rx="16" fill="url(#erBg)" stroke="#1E2D52" stroke-width="1.5"/>
+
+  <!-- Relationship Connector Lines (drawn beneath boxes) -->
+  <!-- users -> sessions (1:N teacher_id) -->
+  <path d="M 244 132 L 320 132" stroke="#818CF8" stroke-width="2" fill="none" marker-end="url(#fkArrow)"/>
+  <text x="282" y="123" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#A5B4FC">1 : N</text>
+
+  <!-- sessions -> attendance (1:N) -->
+  <path d="M 556 104 L 626 104" stroke="#38BDF8" stroke-width="1.8" fill="none" marker-end="url(#fkArrow)"/>
+  <text x="591" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#7DD3FC">1:N</text>
+
+  <!-- sessions -> polls (1:N) -->
+  <path d="M 556 175 L 594 175 L 594 252 L 626 252" stroke="#A78BFA" stroke-width="1.8" fill="none" marker-end="url(#fkArrow)"/>
+
+  <!-- polls -> poll_responses (1:N) -->
+  <path d="M 862 252 L 928 252" stroke="#A78BFA" stroke-width="1.8" fill="none" marker-end="url(#fkArrow)"/>
+  <text x="907" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#C4B5FD">1:N</text>
+
+  <!-- sessions -> doubts (1:N) -->
+  <path d="M 438 224 L 438 308" stroke="#34D399" stroke-width="1.8" fill="none" marker-end="url(#fkArrow)"/>
+  <text x="454" y="270" font-family="JetBrains Mono, monospace" font-size="9" fill="#6EE7B7">1:N</text>
+
+  <!-- sessions -> quizzes (1:N) -->
+  <path d="M 498 224 L 498 274 L 594 274 L 594 402 L 626 402" stroke="#FBBF24" stroke-width="1.6" fill="none" marker-end="url(#fkArrow)"/>
+
+  <!-- quizzes -> quiz_questions & quiz_submissions -->
+  <path d="M 862 396 L 928 396" stroke="#FBBF24" stroke-width="1.6" fill="none" marker-end="url(#fkArrow)"/>
+  <path d="M 862 440 L 882 440 L 882 108 L 928 108" stroke="#F472B6" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#fkArrow)"/>
+
+  <!-- users -> student_id / created_by bus line (subtle dashed) -->
+  <path d="M 134 256 L 134 446 L 320 446" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="4,4" fill="none"/>
+  <text x="218" y="438" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#7DD3FC">FK student_id / created_by</text>
+
+  <!-- TABLE 1: users -->
+  <g transform="translate(24, 34)">
+    <rect width="220" height="222" rx="10" fill="#111A33" stroke="#6366F1" stroke-width="1.6"/>
+    <rect width="220" height="32" rx="10" fill="#4F46E5"/>
+    <text x="14" y="21" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">users</text>
+    <text x="206" y="21" text-anchor="end" font-family="Noto Sans, sans-serif" font-size="9.5" fill="#E0E7FF">CORE ENTITY</text>
+    <text x="14" y="54" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#FDE047">PK  id INT AUTO_INCREMENT</text>
+    <text x="14" y="75" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#E2E8F0">    name VARCHAR(100)</text>
+    <text x="14" y="96" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6EE7B7">UQ  email VARCHAR(150)</text>
+    <text x="14" y="117" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#CBD5E1">    password_hash VARCHAR</text>
+    <text x="14" y="138" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#CBD5E1">    role ENUM(student|teacher)</text>
+    <text x="14" y="159" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#CBD5E1">    department VARCHAR(150)</text>
+    <text x="14" y="180" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#CBD5E1">    roll_no VARCHAR(50)</text>
+    <text x="14" y="201" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#94A3B8">    created_at TIMESTAMP</text>
+  </g>
+
+  <!-- TABLE 2: sessions -->
+  <g transform="translate(322, 34)">
+    <rect width="234" height="190" rx="10" fill="#111A33" stroke="#8B5CF6" stroke-width="1.6"/>
+    <rect width="234" height="32" rx="10" fill="#7C3AED"/>
+    <text x="14" y="21" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">sessions</text>
+    <text x="220" y="21" text-anchor="end" font-family="Noto Sans, sans-serif" font-size="9.5" fill="#EDE9FE">LECTURES</text>
+    <text x="14" y="54" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#FDE047">PK  id INT AUTO_INCREMENT</text>
+    <text x="14" y="75" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#E2E8F0">    title VARCHAR(150)</text>
+    <text x="14" y="96" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#E2E8F0">    course_code VARCHAR(50)</text>
+    <text x="14" y="117" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#7DD3FC">FK  teacher_id -> users.id</text>
+    <text x="14" y="138" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#CBD5E1">    status ENUM(4 states)</text>
+    <text x="14" y="159" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#CBD5E1">    scheduled_at DATETIME</text>
+    <text x="14" y="178" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#94A3B8">    created_at TIMESTAMP</text>
+  </g>
+
+  <!-- TABLE 3: attendance -->
+  <g transform="translate(628, 34)">
+    <rect width="234" height="148" rx="10" fill="#111A33" stroke="#0EA5E9" stroke-width="1.5"/>
+    <rect width="234" height="30" rx="10" fill="#0284C7"/>
+    <text x="14" y="20" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">attendance</text>
+    <text x="220" y="20" text-anchor="end" font-family="Noto Sans, sans-serif" font-size="9" fill="#E0F2FE">UNIQUE PAIR</text>
+    <text x="14" y="50" font-family="JetBrains Mono, monospace" font-size="10" fill="#FDE047">PK  id INT</text>
+    <text x="14" y="69" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  session_id -> sessions.id</text>
+    <text x="14" y="88" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  student_id -> users.id</text>
+    <text x="14" y="107" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">    status (present|absent|late)</text>
+    <text x="14" y="129" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6EE7B7">UQ  (session_id, student_id)</text>
+  </g>
+
+  <!-- TABLE 4: polls -->
+  <g transform="translate(628, 198)">
+    <rect width="234" height="142" rx="10" fill="#111A33" stroke="#A78BFA" stroke-width="1.5"/>
+    <rect width="234" height="30" rx="10" fill="#6D28D9"/>
+    <text x="14" y="20" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">polls</text>
+    <text x="220" y="20" text-anchor="end" font-family="Noto Sans, sans-serif" font-size="9" fill="#EDE9FE">JSON OPTIONS</text>
+    <text x="14" y="50" font-family="JetBrains Mono, monospace" font-size="10" fill="#FDE047">PK  id INT</text>
+    <text x="14" y="69" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  session_id -> sessions.id</text>
+    <text x="14" y="88" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">    question VARCHAR(255)</text>
+    <text x="14" y="107" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">    options JSON · is_active</text>
+    <text x="14" y="126" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  created_by -> users.id</text>
+  </g>
+
+  <!-- TABLE 5: poll_responses -->
+  <g transform="translate(930, 198)">
+    <rect width="264" height="142" rx="10" fill="#111A33" stroke="#A78BFA" stroke-width="1.5"/>
+    <rect width="264" height="30" rx="10" fill="#5B21B6"/>
+    <text x="14" y="20" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">poll_responses</text>
+    <text x="250" y="20" text-anchor="end" font-family="Noto Sans, sans-serif" font-size="9" fill="#EDE9FE">SINGLE VOTE</text>
+    <text x="14" y="50" font-family="JetBrains Mono, monospace" font-size="10" fill="#FDE047">PK  id INT</text>
+    <text x="14" y="69" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  poll_id -> polls.id</text>
+    <text x="14" y="88" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  student_id -> users.id</text>
+    <text x="14" y="107" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">    response VARCHAR(255)</text>
+    <text x="14" y="127" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6EE7B7">UQ  (poll_id, student_id)</text>
+  </g>
+
+  <!-- TABLE 6: doubts -->
+  <g transform="translate(322, 310)">
+    <rect width="234" height="168" rx="10" fill="#111A33" stroke="#10B981" stroke-width="1.5"/>
+    <rect width="234" height="30" rx="10" fill="#059669"/>
+    <text x="14" y="20" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">doubts</text>
+    <text x="220" y="20" text-anchor="end" font-family="Noto Sans, sans-serif" font-size="9" fill="#D1FAE5">Q&amp;A BOARD</text>
+    <text x="14" y="50" font-family="JetBrains Mono, monospace" font-size="10" fill="#FDE047">PK  id INT</text>
+    <text x="14" y="69" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  session_id -> sessions.id</text>
+    <text x="14" y="88" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  student_id -> users.id</text>
+    <text x="14" y="107" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">    question TEXT</text>
+    <text x="14" y="126" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">    is_resolved TINYINT(1)</text>
+    <text x="14" y="145" font-family="JetBrains Mono, monospace" font-size="10" fill="#CBD5E1">    answer TEXT · resolved_at</text>
+  </g>
+
+  <!-- TABLE 7: quizzes -->
+  <g transform="translate(628, 356)">
+    <rect width="234" height="122" rx="10" fill="#111A33" stroke="#F59E0B" stroke-width="1.4"/>
+    <rect width="234" height="28" rx="10" fill="#B45309"/>
+    <text x="14" y="19" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">quizzes</text>
+    <text x="220" y="19" text-anchor="end" font-family="Noto Sans, sans-serif" font-size="9" fill="#FEF3C7">ASSESSMENT</text>
+    <text x="14" y="47" font-family="JetBrains Mono, monospace" font-size="10" fill="#FDE047">PK  id INT</text>
+    <text x="14" y="65" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  session_id · created_by</text>
+    <text x="14" y="83" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">    title · description</text>
+    <text x="14" y="101" font-family="JetBrains Mono, monospace" font-size="10" fill="#CBD5E1">    time_limit_minutes · active</text>
+  </g>
+
+  <!-- TABLE 8: quiz_questions -->
+  <g transform="translate(930, 356)">
+    <rect width="264" height="122" rx="10" fill="#111A33" stroke="#F59E0B" stroke-width="1.4"/>
+    <rect width="264" height="28" rx="10" fill="#92400E"/>
+    <text x="14" y="19" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">quiz_questions</text>
+    <text x="14" y="47" font-family="JetBrains Mono, monospace" font-size="10" fill="#FDE047">PK  id INT</text>
+    <text x="14" y="65" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  quiz_id -> quizzes.id</text>
+    <text x="14" y="83" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">    question TEXT · options JSON</text>
+    <text x="14" y="101" font-family="JetBrains Mono, monospace" font-size="10" fill="#CBD5E1">    correct_option INT · points</text>
+  </g>
+
+  <!-- TABLE 9: quiz_submissions -->
+  <g transform="translate(930, 34)">
+    <rect width="264" height="148" rx="10" fill="#111A33" stroke="#EC4899" stroke-width="1.4"/>
+    <rect width="264" height="30" rx="10" fill="#BE185D"/>
+    <text x="14" y="20" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">quiz_submissions</text>
+    <text x="250" y="20" text-anchor="end" font-family="Noto Sans, sans-serif" font-size="9" fill="#FCE7F3">1 ATTEMPT</text>
+    <text x="14" y="50" font-family="JetBrains Mono, monospace" font-size="10" fill="#FDE047">PK  id INT</text>
+    <text x="14" y="69" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  quiz_id -> quizzes.id</text>
+    <text x="14" y="88" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  student_id -> users.id</text>
+    <text x="14" y="107" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">    score · total_points · answers</text>
+    <text x="14" y="129" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6EE7B7">UQ  (quiz_id, student_id)</text>
+  </g>
+
+  <!-- Legend Box (bottom left) -->
+  <g transform="translate(24, 278)">
+    <rect width="220" height="142" rx="10" fill="#0B1325" stroke="#1E2D52"/>
+    <text x="14" y="24" font-family="Noto Sans, sans-serif" font-size="10.5" font-weight="700" fill="#818CF8" letter-spacing="1">SCHEMA LEGEND</text>
+    <text x="14" y="48" font-family="JetBrains Mono, monospace" font-size="10" fill="#FDE047">PK  Primary Key (INT AI)</text>
+    <text x="14" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#7DD3FC">FK  Foreign Key (CASCADE)</text>
+    <text x="14" y="88" font-family="JetBrains Mono, monospace" font-size="10" fill="#6EE7B7">UQ  Composite UNIQUE Key</text>
+    <text x="14" y="110" font-family="Noto Sans, sans-serif" font-size="10" fill="#CBD5E1">Engine: InnoDB · UTF8MB4</text>
+    <text x="14" y="128" font-family="Noto Sans, sans-serif" font-size="10" fill="#94A3B8">Source: database/schema.sql</text>
+  </g>
+</svg>

@@ -3,161 +3,553 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ClassPulse — Real-Time Classroom Engagement & Learning Analytics</title>
-  <meta name="description" content="University classroom engagement, verified attendance, live polls, and analytics platform. B.Tech Computer Science semester project.">
+  <title>ClassPulse — Real-Time Classroom Engagement &amp; Learning Analytics</title>
+  <meta name="description" content="Empower educators with real-time classroom engagement tracking, interactive learning activities, smart attendance insights, and learning analytics in one platform.">
+  <meta property="og:title" content="ClassPulse — Real-Time Classroom Engagement &amp; Learning Analytics">
+  <meta property="og:description" content="Real-time classroom engagement, interactive polls, smart attendance management, and learning analytics for modern universities.">
   <link rel="stylesheet" href="/assets/css/styles.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
 </head>
 <body>
-  <!-- Header / Navigation Bar -->
+  <!-- Premium Sticky SaaS Navigation Bar -->
   <header class="navbar">
     <div class="container nav-content">
-      <a href="/index.html" class="brand-logo">
-        <div class="brand-icon">CP</div>
+      <a href="#home" class="brand-logo">
+        <span class="brand-icon" aria-hidden="true">CP</span>
         <span class="brand-text">ClassPulse</span>
       </a>
 
-      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+      <button type="button" class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#syllabus">Syllabus Mapping</a></li>
-          <li><a href="#demo">Viva Demo Accounts</a></li>
-          <li><span id="db-status-badge" class="badge badge-late">Checking DB...</span></li>
-          <li><a href="/login.html" class="btn btn-secondary btn-sm">Sign In</a></li>
-          <li><a href="/register.html" class="btn btn-primary btn-sm">Student Enrollment</a></li>
-        </ul>
-      </nav>
+      <div class="nav-menu">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#analytics">Analytics</a></li>
+            <li><a href="#syllabus">Syllabus Mapping</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/login.html" class="btn btn-ghost btn-sm">Sign In</a>
+          <a href="/register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <main>
-    <section class="hero-section">
+    <!-- ============================================================
+         HERO SECTION — Split SaaS Proposition & Interactive Preview
+         ============================================================ -->
+    <section id="home" class="saas-hero">
       <div class="container">
-        <h1 class="hero-title">
-          Real-Time Classroom Engagement &amp; <span>Learning Analytics</span>
-        </h1>
-        <p class="hero-subtitle">
-          A full-stack higher education platform delivering verified attendance tracking, live interactive lecture polls, real-time doubt resolution, and academic compliance analytics.
-        </p>
-        <div class="hero-actions">
-          <a href="/login.html" class="btn btn-primary">Enter Classroom Portal</a>
-          <a href="#demo" class="btn btn-secondary">Faculty Evaluation Demo</a>
+        <div class="hero-split">
+          <!-- Left Column: Core Proposition -->
+          <div class="hero-copy">
+            <span class="hero-eyebrow">Real-Time EdTech Engagement Platform</span>
+            <h1 class="hero-title">
+              Make Every Classroom<br>
+              <span class="hero-title-accent">More Engaging, Interactive &amp; Intelligent.</span>
+            </h1>
+            <p class="hero-subtitle">
+              Empower educators with real-time classroom engagement tracking, interactive learning activities, attendance insights, and intelligent learning analytics — all in one platform.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#features" class="btn btn-primary btn-lg">Explore Platform</a>
+              <a href="#demo" class="btn btn-secondary btn-lg">View Live Demo</a>
+            </div>
+
+            <div class="hero-trust-line">
+              <span><strong>Built for Higher Education</strong></span>
+              <span aria-hidden="true">·</span>
+              <span>Faculty &amp; Student Portals</span>
+              <span aria-hidden="true">·</span>
+              <span>Automated 75% Attendance Tracking</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive SaaS Dashboard Preview -->
+          <div class="hero-preview-shell" aria-label="Interactive ClassPulse Faculty Workspace Preview">
+            <div class="preview-topbar">
+              <div class="preview-title-group">
+                <span class="preview-window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+                <span class="preview-workspace-name">ClassPulse Faculty Workspace · <span style="color:var(--text-dim);font-weight:500;">Sample Preview</span></span>
+              </div>
+
+              <div class="preview-tabs" role="tablist" aria-label="Dashboard preview views">
+                <button type="button" class="preview-tab-btn active" role="tab" aria-selected="true" data-preview-tab="overview">Overview</button>
+                <button type="button" class="preview-tab-btn" role="tab" aria-selected="false" data-preview-tab="polls">Live Polls</button>
+                <button type="button" class="preview-tab-btn" role="tab" aria-selected="false" data-preview-tab="attendance">Attendance</button>
+              </div>
+            </div>
+
+            <div class="preview-body">
+              <!-- Key Metrics Strip (Sample Demonstration Data) -->
+              <div class="preview-sample-caption">Sample demonstration metrics · Sign in for live database analytics</div>
+              <div class="preview-kpi-row">
+                <div class="preview-kpi-tile">
+                  <span class="preview-kpi-label">Attendance Rate</span>
+                  <span class="preview-kpi-value" style="color:#34d399;">92.4%</span>
+                  <span class="preview-kpi-delta">39 of 42 present</span>
+                </div>
+                <div class="preview-kpi-tile">
+                  <span class="preview-kpi-label">Engagement Rate</span>
+                  <span class="preview-kpi-value" style="color:#a5b4fc;">88.0%</span>
+                  <span class="preview-kpi-delta">+6.4% vs last week</span>
+                </div>
+                <div class="preview-kpi-tile">
+                  <span class="preview-kpi-label">Doubts Resolved</span>
+                  <span class="preview-kpi-value">100%</span>
+                  <span class="preview-kpi-delta">6 questions answered</span>
+                </div>
+              </div>
+
+              <!-- Preview Panel 1: Engagement Overview -->
+              <div class="preview-panel active" data-preview-panel="overview">
+                <div class="preview-chart-box">
+                  <div class="preview-chart-header">
+                    <span class="preview-chart-title">Session Participation &amp; Comprehension Trend</span>
+                    <span class="preview-chart-meta">CS402 · Neural Networks</span>
+                  </div>
+                  <svg class="preview-svg" viewBox="0 0 460 132" role="img" aria-label="Sample classroom engagement curve across 6 lecture checkpoints">
+                    <defs>
+                      <linearGradient id="heroChartGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#6366f1" stop-opacity="0.32"></stop>
+                        <stop offset="100%" stop-color="#6366f1" stop-opacity="0.0"></stop>
+                      </linearGradient>
+                    </defs>
+                    <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
+                      <line x1="28" y1="20" x2="444" y2="20"></line>
+                      <line x1="28" y1="54" x2="444" y2="54"></line>
+                      <line x1="28" y1="88" x2="444" y2="88"></line>
+                      <line x1="28" y1="114" x2="444" y2="114"></line>
+                    </g>
+                    <g fill="#64748b" font-size="9.5" font-family="JetBrains Mono, monospace">
+                      <text x="0" y="23">100</text>
+                      <text x="6" y="57">75</text>
+                      <text x="6" y="91">50</text>
+                      <text x="30" y="128">10m</text>
+                      <text x="112" y="128">20m</text>
+                      <text x="195" y="128">30m</text>
+                      <text x="278" y="128">40m</text>
+                      <text x="360" y="128">50m</text>
+                      <text x="424" y="128">60m</text>
+                    </g>
+                    <path d="M36 74 L118 58 L200 62 L282 40 L364 34 L436 26 L436 114 L36 114 Z" fill="url(#heroChartGrad)"></path>
+                    <polyline fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="36,74 118,58 200,62 282,40 364,34 436,26"></polyline>
+                    <polyline fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" points="36,44 118,38 200,36 282,32 364,30 436,28"></polyline>
+                    <g fill="#a5b4fc" stroke="#0b1120" stroke-width="2">
+                      <circle cx="36" cy="74" r="3.5"></circle>
+                      <circle cx="118" cy="58" r="3.5"></circle>
+                      <circle cx="200" cy="62" r="3.5"></circle>
+                      <circle cx="282" cy="40" r="3.5"></circle>
+                      <circle cx="364" cy="34" r="3.5"></circle>
+                      <circle cx="436" cy="26" r="4"></circle>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="preview-activity-list">
+                  <div class="preview-activity-row">
+                    <span class="preview-activity-main"><strong>Concept Poll #2</strong> — 37 students voted in 45 seconds</span>
+                    <span class="preview-activity-meta">88% response</span>
+                  </div>
+                  <div class="preview-activity-row">
+                    <span class="preview-activity-main"><strong>Priya Patel</strong> asked a question on Scaled Attention</span>
+                    <span class="preview-activity-meta" style="color:#34d399;">Resolved</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Preview Panel 2: Live Polls -->
+              <div class="preview-panel" data-preview-panel="polls">
+                <div class="preview-chart-box" style="margin-bottom:0;">
+                  <div class="preview-chart-header">
+                    <span class="preview-chart-title">Sample Lecture Poll · 35 Responses</span>
+                    <span class="badge badge-present">Sample View</span>
+                  </div>
+                  <p style="font-size:0.84rem;color:#ffffff;font-weight:600;margin-bottom:0.85rem;">
+                    Which optimizer adapts per-parameter learning rates using first and second moments?
+                  </p>
+                  <div class="preview-poll-bar">
+                    <div class="preview-poll-fill" style="width:74%;"></div>
+                    <div class="preview-poll-content">
+                      <span style="color:#ffffff;font-weight:600;">Adam Optimizer</span>
+                      <span class="tabular-nums" style="font-family:var(--font-mono);color:#a5b4fc;font-weight:600;">26 votes · 74%</span>
+                    </div>
+                  </div>
+                  <div class="preview-poll-bar">
+                    <div class="preview-poll-fill" style="width:17%;background:rgba(148,163,184,0.16);"></div>
+                    <div class="preview-poll-content">
+                      <span style="color:var(--text-secondary);">SGD with Momentum</span>
+                      <span class="tabular-nums" style="font-family:var(--font-mono);color:var(--text-muted);">6 votes · 17%</span>
+                    </div>
+                  </div>
+                  <div class="preview-poll-bar">
+                    <div class="preview-poll-fill" style="width:9%;background:rgba(148,163,184,0.16);"></div>
+                    <div class="preview-poll-content">
+                      <span style="color:var(--text-secondary);">Batch Gradient Descent</span>
+                      <span class="tabular-nums" style="font-family:var(--font-mono);color:var(--text-muted);">3 votes · 9%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Preview Panel 3: Attendance Overview -->
+              <div class="preview-panel" data-preview-panel="attendance">
+                <div class="preview-chart-box" style="margin-bottom:0;">
+                  <div class="preview-chart-header">
+                    <span class="preview-chart-title">Sample Cohort Attendance Standing</span>
+                    <span class="preview-chart-meta">75% Eligibility Benchmark</span>
+                  </div>
+                  <div class="preview-activity-list">
+                    <div class="preview-activity-row">
+                      <span class="preview-activity-main"><strong>Priya Patel</strong> · Roll 21BCSE104</span>
+                      <span class="badge badge-present">94% Compliant</span>
+                    </div>
+                    <div class="preview-activity-row">
+                      <span class="preview-activity-main"><strong>Rahul Verma</strong> · Roll 21BCSE142</span>
+                      <span class="badge badge-present">86% Compliant</span>
+                    </div>
+                    <div class="preview-activity-row">
+                      <span class="preview-activity-main"><strong>Aarav Mehta</strong> · Roll 21BCSE118</span>
+                      <span class="badge badge-absent">64% At Risk</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-footer-note">
+              <span>Sample Demonstration Data</span>
+              <a href="#demo" style="font-weight:600;">Launch Interactive Portal &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PRODUCT FEATURES SECTION — 8 Core EdTech Capabilities
+         ============================================================ -->
+    <section id="features" class="saas-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Platform Capabilities</span>
+          <h2 class="section-title">Everything educators need to run interactive classrooms</h2>
+          <p class="section-lead">
+            Unify attendance management, live lecture activities, student participation tracking, and academic analytics inside one streamlined platform.
+          </p>
         </div>
 
-        <!-- Polished Live Classroom Dashboard Mockup -->
-        <div class="hero-mockup-wrapper">
-          <div class="hero-mockup-container">
-            <div class="mockup-chrome">
-              <div class="mockup-dots">
-                <span class="mockup-dot red"></span>
-                <span class="mockup-dot yellow"></span>
-                <span class="mockup-dot green"></span>
+        <div class="features-grid-8">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            </div>
+            <h3 class="feature-title">Real-Time Classroom Engagement</h3>
+            <p class="feature-desc">Capture live student participation, active lecture responses, and classroom momentum as every session unfolds.</p>
+            <a href="/teacher-dashboard.html" class="feature-link">Open Workspace &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="2"></rect><path d="m9 14 2 2 4-4"></path></svg>
+            </div>
+            <h3 class="feature-title">Smart Attendance Management</h3>
+            <p class="feature-desc">Record Present, Late, and Absent statuses with batch marking, instant eligibility percentages, and audit logs.</p>
+            <a href="/attendance.html" class="feature-link">View Attendance &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+            </div>
+            <h3 class="feature-title">Interactive Live Polls</h3>
+            <p class="feature-desc">Launch mid-lecture conceptual checks with duplicate-vote protection and real-time distribution charts.</p>
+            <a href="/polls.html" class="feature-link">Explore Polls &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h3 class="feature-title">Student Participation Tracking</h3>
+            <p class="feature-desc">Give students clear visibility into their own attendance standing, live lecture polls, and resolved questions.</p>
+            <a href="/student-dashboard.html" class="feature-link">Student Portal &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+            </div>
+            <h3 class="feature-title">Learning Analytics Dashboard</h3>
+            <p class="feature-desc">Visualize cohort attendance averages, lecture participation curves, and doubt resolution speed in one view.</p>
+            <a href="#analytics" class="feature-link">See Analytics &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+            </div>
+            <h3 class="feature-title">Syllabus Mapping</h3>
+            <p class="feature-desc">Align lecture sessions, interactive exercises, and learning outcomes directly with university course syllabi.</p>
+            <a href="#syllabus" class="feature-link">View Curriculum &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <h3 class="feature-title">Performance Insights</h3>
+            <p class="feature-desc">Surface early 75% attendance risk alerts and unanswered conceptual doubts before examinations approach.</p>
+            <a href="/doubts.html" class="feature-link">Open Q&amp;A Hub &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="feature-icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+            </div>
+            <h3 class="feature-title">Faculty Dashboard</h3>
+            <p class="feature-desc">Schedule lectures, transition sessions from scheduled to live, manage rosters, and resolve student inquiries.</p>
+            <a href="/teacher-dashboard.html" class="feature-link">Faculty Portal &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HOW IT WORKS — 5-Step Classroom Workflow
+         ============================================================ -->
+    <section id="how-it-works" class="saas-section alt-surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">How It Works</span>
+          <h2 class="section-title">From lecture setup to actionable insights in five steps</h2>
+          <p class="section-lead">
+            A clear, lightweight classroom workflow designed to fit effortlessly into daily university lectures.
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-step">
+            <span class="workflow-step-num">Step 01</span>
+            <h3 class="workflow-step-title">Faculty creates a classroom session</h3>
+            <p class="workflow-step-desc">Instructors schedule a lecture with course code, topic, and timing, then activate it when class begins.</p>
+          </article>
+
+          <article class="workflow-step">
+            <span class="workflow-step-num">Step 02</span>
+            <h3 class="workflow-step-title">Students join the session</h3>
+            <p class="workflow-step-desc">Enrolled students sign in to their personal portal and access the live session immediately.</p>
+          </article>
+
+          <article class="workflow-step">
+            <span class="workflow-step-num">Step 03</span>
+            <h3 class="workflow-step-title">Students participate in activities</h3>
+            <p class="workflow-step-desc">Learners respond to live polls and post structured academic doubts without interrupting lecture flow.</p>
+          </article>
+
+          <article class="workflow-step">
+            <span class="workflow-step-num">Step 04</span>
+            <h3 class="workflow-step-title">ClassPulse records engagement &amp; attendance</h3>
+            <p class="workflow-step-desc">Verified attendance logs, poll votes, and faculty answers are recorded accurately for every cohort.</p>
+          </article>
+
+          <article class="workflow-step">
+            <span class="workflow-step-num">Step 05</span>
+            <h3 class="workflow-step-title">Faculty views analytics &amp; insights</h3>
+            <p class="workflow-step-desc">Educators monitor attendance compliance, comprehension trends, and students needing timely support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ANALYTICS PREVIEW — Interactive Visualizations (Sample Data)
+         ============================================================ -->
+    <section id="analytics" class="saas-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Learning Analytics</span>
+          <h2 class="section-title">Turn everyday classroom activity into clear academic insight</h2>
+          <p class="section-lead">
+            Monitor attendance health, student engagement, and comprehension progress across courses at a glance.
+          </p>
+        </div>
+
+        <div class="analytics-showcase">
+          <div class="analytics-top-bar">
+            <div>
+              <h3 style="color:#ffffff;font-size:1.1rem;margin-bottom:0.2rem;">Institutional Engagement &amp; Attendance Overview</h3>
+              <p style="font-size:0.8125rem;color:var(--text-dim);">Interactive preview using sample demonstration data · Sign in to view live course metrics</p>
+            </div>
+            <a id="analytics-open-live-link" href="/login.html" class="btn btn-outline btn-sm">Open Live Analytics</a>
+          </div>
+
+          <!-- 4 Analytics KPI Cards -->
+          <div class="analytics-kpi-grid">
+            <div class="analytics-kpi-card">
+              <span class="analytics-kpi-label">Total Students</span>
+              <span class="analytics-kpi-num">148</span>
+              <span class="analytics-kpi-sub" style="color:#34d399;">4 active university cohorts</span>
+            </div>
+            <div class="analytics-kpi-card">
+              <span class="analytics-kpi-label">Attendance Rate</span>
+              <span class="analytics-kpi-num" style="color:#34d399;">91.4%</span>
+              <span class="analytics-kpi-sub">Above 75% mandatory threshold</span>
+            </div>
+            <div class="analytics-kpi-card">
+              <span class="analytics-kpi-label">Engagement Rate</span>
+              <span class="analytics-kpi-num" style="color:#a5b4fc;">86.2%</span>
+              <span class="analytics-kpi-sub">Poll &amp; Q&amp;A participation</span>
+            </div>
+            <div class="analytics-kpi-card">
+              <span class="analytics-kpi-label">Learning Performance</span>
+              <span class="analytics-kpi-num">94.0%</span>
+              <span class="analytics-kpi-sub">Doubts resolved in-session</span>
+            </div>
+          </div>
+
+          <!-- Visual Charts Grid -->
+          <div class="analytics-charts-grid">
+            <!-- Left: Participation & Attendance Dual-Series SVG Chart -->
+            <div class="analytics-panel">
+              <div class="analytics-panel-header">
+                <h4 style="color:#ffffff;font-size:0.95rem;">Participation Overview (Weeks 1–7)</h4>
+                <div class="analytics-legend">
+                  <span class="legend-item"><span class="legend-swatch" style="background:#34d399;"></span>Attendance</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:#818cf8;"></span>Engagement</span>
+                </div>
               </div>
-              <div class="mockup-address-bar">
-                <span class="mockup-lock-icon" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                  </svg>
-                </span>
-                <span class="mockup-url-text">classpulse.internal/live-session/CS402-AI</span>
+
+              <svg class="preview-svg" viewBox="0 0 540 190" role="img" aria-label="Weekly attendance and student engagement trend chart">
+                <defs>
+                  <linearGradient id="attFillGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.2"></stop>
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0"></stop>
+                  </linearGradient>
+                  <linearGradient id="engFillGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6366f1" stop-opacity="0.24"></stop>
+                    <stop offset="100%" stop-color="#6366f1" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Gridlines -->
+                <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
+                  <line x1="36" y1="22" x2="520" y2="22"></line>
+                  <line x1="36" y1="64" x2="520" y2="64"></line>
+                  <line x1="36" y1="106" x2="520" y2="106"></line>
+                  <line x1="36" y1="148" x2="520" y2="148"></line>
+                </g>
+                <!-- Y-Axis -->
+                <g fill="#64748b" font-size="10" font-family="JetBrains Mono, monospace">
+                  <text x="0" y="25">100%</text>
+                  <text x="6" y="67">85%</text>
+                  <text x="6" y="109">70%</text>
+                  <text x="6" y="151">55%</text>
+                </g>
+                <!-- X-Axis -->
+                <g fill="#64748b" font-size="10" font-family="JetBrains Mono, monospace">
+                  <text x="46" y="174">W1</text>
+                  <text x="122" y="174">W2</text>
+                  <text x="198" y="174">W3</text>
+                  <text x="274" y="174">W4</text>
+                  <text x="350" y="174">W5</text>
+                  <text x="426" y="174">W6</text>
+                  <text x="502" y="174">W7</text>
+                </g>
+                <!-- Area Fills -->
+                <path d="M54 56 L130 50 L206 53 L282 44 L358 47 L434 41 L510 46 L510 148 L54 148 Z" fill="url(#attFillGrad)"></path>
+                <path d="M54 81 L130 72 L206 67 L282 58 L358 64 L434 53 L510 61 L510 148 L54 148 Z" fill="url(#engFillGrad)"></path>
+                <!-- Series Lines -->
+                <polyline fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="54,56 130,50 206,53 282,44 358,47 434,41 510,46"></polyline>
+                <polyline fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="54,81 130,72 206,67 282,58 358,64 434,53 510,61"></polyline>
+                <!-- Interactive Hover/Click Data Points -->
+                <g>
+                  <circle cx="54" cy="56" r="5" fill="#34d399" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="0"></circle>
+                  <circle cx="130" cy="50" r="5" fill="#34d399" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="1"></circle>
+                  <circle cx="206" cy="53" r="5" fill="#34d399" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="2"></circle>
+                  <circle cx="282" cy="44" r="5" fill="#34d399" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="3"></circle>
+                  <circle cx="358" cy="47" r="5" fill="#34d399" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="4"></circle>
+                  <circle cx="434" cy="41" r="5" fill="#34d399" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="5"></circle>
+                  <circle cx="510" cy="46" r="5" fill="#34d399" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="6"></circle>
+
+                  <circle cx="54" cy="81" r="4.5" fill="#818cf8" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="0"></circle>
+                  <circle cx="130" cy="72" r="4.5" fill="#818cf8" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="1"></circle>
+                  <circle cx="206" cy="67" r="4.5" fill="#818cf8" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="2"></circle>
+                  <circle cx="282" cy="58" r="4.5" fill="#818cf8" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="3"></circle>
+                  <circle cx="358" cy="64" r="4.5" fill="#818cf8" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="4"></circle>
+                  <circle cx="434" cy="53" r="4.5" fill="#818cf8" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="5"></circle>
+                  <circle cx="510" cy="61" r="4.5" fill="#818cf8" stroke="#0c1222" stroke-width="2" tabindex="0" style="cursor:pointer;" data-week-index="6"></circle>
+                </g>
+              </svg>
+
+              <div class="chart-tooltip">
+                <span id="analytics-readout-week" style="color:#ffffff;font-weight:600;">Week 7 Snapshot (Sample Data)</span>
+                <span id="analytics-readout-metrics" class="tabular-nums" style="font-family:var(--font-mono);color:var(--primary-light);">Attendance: 91.4% · Engagement: 86.2% · 135 students</span>
               </div>
-              <span class="badge badge-present" style="font-size:0.65rem;">● Live Active</span>
             </div>
 
-            <!-- University Lecture Hall Showcase Image Banner (ISSUE-LP-01) -->
-            <div class="mockup-hero-media">
-              <img 
-                src="/assets/img/classroom-hero.svg" 
-                alt="University lecture hall with students using ClassPulse real-time engagement system" 
-                class="mockup-hero-image"
-                style="display: block; width: 100%; height: auto;"
-                loading="eager"
-                onerror="this.onerror=null; this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
-              >
-              <div class="mockup-hero-fallback" style="display:none;">
-                <span>● University Lecture Hall CS-101 • Connected via ClassPulse</span>
-              </div>
-            </div>
-
-            <div class="mockup-body">
-              <div class="mockup-stats-grid">
-                <div class="mockup-stat-card">
-                  <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Session Attendance</div>
-                  <div style="font-size:1.35rem;font-weight:800;color:#34d399;margin-top:2px;">91.4% <span style="font-size:0.75rem;color:var(--text-dim);font-weight:500;">(38/42 Present)</span></div>
-                  <div style="background:rgba(255,255,255,0.1);height:4px;border-radius:2px;margin-top:6px;overflow:hidden;">
-                    <div style="background:#10b981;height:100%;width:91.4%;"></div>
-                  </div>
-                </div>
-
-                <div class="mockup-stat-card">
-                  <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Lecture Poll Status</div>
-                  <div style="font-size:1.35rem;font-weight:800;color:white;margin-top:2px;">35 Votes <span style="font-size:0.75rem;color:var(--primary-light);font-weight:500;">(83% Cohort)</span></div>
-                  <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Q: Optimization of Transformer Attention</div>
-                </div>
-
-                <div class="mockup-stat-card">
-                  <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Doubt Resolution</div>
-                  <div style="font-size:1.35rem;font-weight:800;color:#818cf8;margin-top:2px;">100% <span style="font-size:0.75rem;color:var(--text-dim);font-weight:500;">(3/3 Resolved)</span></div>
-                  <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Dr. Rajesh Sharma responded in real-time</div>
-                </div>
+            <!-- Right: Classroom Activity & Learning Performance -->
+            <div class="analytics-panel">
+              <div class="analytics-panel-header">
+                <h4 style="color:#ffffff;font-size:0.95rem;">Classroom Activity by Course</h4>
+                <span style="font-size:0.75rem;color:var(--text-dim);">Sample Data</span>
               </div>
 
-              <div class="mockup-panels-grid">
-                <div style="background:rgba(15,23,42,0.6);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1.15rem;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-                    <span style="font-size:0.75rem;font-weight:700;color:white;text-transform:uppercase;letter-spacing:0.04em;">Live Concept Check</span>
-                    <span class="badge badge-active" style="font-size:0.65rem;">Active Poll</span>
+              <div class="course-bars-list">
+                <div class="course-bar-row">
+                  <div class="course-bar-meta">
+                    <span>CS402 · Artificial Intelligence</span>
+                    <span class="tabular-nums" style="font-family:var(--font-mono);color:#a5b4fc;font-weight:600;">92%</span>
                   </div>
-                  <p style="font-size:0.85rem;color:white;margin-bottom:0.85rem;font-weight:600;">Which optimizer adapts per-parameter learning rates using second moments?</p>
-
-                  <div style="display:flex;flex-direction:column;gap:0.5rem;">
-                    <div style="background:rgba(30,41,59,0.7);border:1px solid rgba(99,102,241,0.3);border-radius:var(--radius-md);padding:0.5rem 0.75rem;position:relative;overflow:hidden;">
-                      <div style="position:absolute;left:0;top:0;bottom:0;width:74%;background:rgba(99,102,241,0.25);"></div>
-                      <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-size:0.78rem;">
-                        <span style="color:white;font-weight:600;">Adam Optimizer ✓ (Correct)</span>
-                        <span style="font-family:var(--font-mono);color:#a5b4fc;font-weight:700;">26 votes (74%)</span>
-                      </div>
-                    </div>
-
-                    <div style="background:rgba(30,41,59,0.7);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:0.5rem 0.75rem;position:relative;overflow:hidden;">
-                      <div style="position:absolute;left:0;top:0;bottom:0;width:17%;background:rgba(99,102,241,0.12);"></div>
-                      <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-size:0.78rem;">
-                        <span style="color:var(--text-muted);">Standard SGD with Momentum</span>
-                        <span style="font-family:var(--font-mono);color:var(--text-dim);">6 votes (17%)</span>
-                      </div>
-                    </div>
-
-                    <div style="background:rgba(30,41,59,0.7);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:0.5rem 0.75rem;position:relative;overflow:hidden;">
-                      <div style="position:absolute;left:0;top:0;bottom:0;width:9%;background:rgba(99,102,241,0.12);"></div>
-                      <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-size:0.78rem;">
-                        <span style="color:var(--text-muted);">Batch Gradient Descent</span>
-                        <span style="font-family:var(--font-mono);color:var(--text-dim);">3 votes (9%)</span>
-                      </div>
-                    </div>
-                  </div>
+                  <div class="course-bar-track"><div class="course-bar-fill" style="width:92%;"></div></div>
                 </div>
 
-                <div style="background:rgba(15,23,42,0.6);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1.15rem;display:flex;flex-direction:column;justify-content:space-between;">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-                      <span style="font-size:0.75rem;font-weight:700;color:white;text-transform:uppercase;letter-spacing:0.04em;">Recent Doubt Thread</span>
-                      <span class="badge badge-present" style="font-size:0.65rem;">Resolved</span>
-                    </div>
-                    <div style="font-size:0.8125rem;color:white;font-weight:600;margin-bottom:0.35rem;">
-                      Q: Why scale QK^T by sqrt(d_k) before softmax?
-                    </div>
-                    <p style="font-size:0.72rem;color:var(--text-muted);line-height:1.4;">
-                      Asked by <strong style="color:#34d399;">Priya Patel</strong> • Answered by <strong style="color:#818cf8;">Dr. Sharma</strong>: Prevents dot products from pushing softmax into regions with vanishing gradients.
-                    </p>
+                <div class="course-bar-row">
+                  <div class="course-bar-meta">
+                    <span>CS301 · Database Systems</span>
+                    <span class="tabular-nums" style="font-family:var(--font-mono);color:#a5b4fc;font-weight:600;">88%</span>
                   </div>
-                  <div style="margin-top:0.75rem;padding-top:0.65rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--text-dim);">
-                    <span>MySQL Audit: verified</span>
-                    <span style="color:#34d399;font-weight:600;">● Real-time synced</span>
+                  <div class="course-bar-track"><div class="course-bar-fill" style="width:88%;"></div></div>
+                </div>
+
+                <div class="course-bar-row">
+                  <div class="course-bar-meta">
+                    <span>CS405 · Distributed Systems</span>
+                    <span class="tabular-nums" style="font-family:var(--font-mono);color:#a5b4fc;font-weight:600;">84%</span>
                   </div>
+                  <div class="course-bar-track"><div class="course-bar-fill" style="width:84%;"></div></div>
+                </div>
+
+                <div class="course-bar-row">
+                  <div class="course-bar-meta">
+                    <span>CS303 · Operating Systems</span>
+                    <span class="tabular-nums" style="font-family:var(--font-mono);color:#a5b4fc;font-weight:600;">81%</span>
+                  </div>
+                  <div class="course-bar-track"><div class="course-bar-fill" style="width:81%;"></div></div>
+                </div>
+              </div>
+
+              <div class="performance-rings-row">
+                <div class="ring-metric">
+                  <div class="ring-metric-val" style="color:#34d399;">91%</div>
+                  <div class="ring-metric-lbl">Attendance Standing</div>
+                </div>
+                <div class="ring-metric">
+                  <div class="ring-metric-val" style="color:#a5b4fc;">86%</div>
+                  <div class="ring-metric-lbl">Poll Participation</div>
+                </div>
+                <div class="ring-metric">
+                  <div class="ring-metric-val">96%</div>
+                  <div class="ring-metric-lbl">Doubt Resolution</div>
                 </div>
               </div>
             </div>
@@ -166,210 +558,227 @@
       </div>
     </section>
 
-    <!-- Core Features Grid -->
-    <section id="features" class="features-section">
+    <!-- ============================================================
+         SYLLABUS MAPPING SECTION (Preserved Curriculum Alignment)
+         ============================================================ -->
+    <section id="syllabus" class="saas-section alt-surface">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Engineered for Academic Excellence</h2>
-          <p>Built with standard HTML5, CSS3, and Vanilla JavaScript with Express backend support.</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
-                <rect x="9" y="3" width="6" height="4" rx="2"></rect>
-                <path d="m9 14 2 2 4-4"></path>
-              </svg>
-            </div>
-            <h3 class="feature-title">Verified Attendance Roster</h3>
-            <p>One-click attendance marking for Present, Late, and Absent with unique database constraint enforcement and automated percentage calculation.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <line x1="18" y1="20" x2="18" y2="10"></line>
-                <line x1="12" y1="20" x2="12" y2="4"></line>
-                <line x1="6" y1="20" x2="6" y2="14"></line>
-                <line x1="2" y1="20" x2="22" y2="20"></line>
-              </svg>
-            </div>
-            <h3 class="feature-title">Live Classroom Polls</h3>
-            <p>Instructors launch instant conceptual polls during lectures. Students vote and watch real-time percentage distribution bars with duplicate vote prevention.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-            </div>
-            <h3 class="feature-title">Session Doubt Board</h3>
-            <p>Structured question feed allowing students to ask doubts during lectures. Faculty provide official answers and mark items as resolved.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
-                <line x1="12" y1="9" x2="12" y2="13"></line>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-            </div>
-            <h3 class="feature-title">75% Attendance Risk Alerts</h3>
-            <p>Aggregated cohort performance analytics flagging students falling below mandatory university attendance criteria.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
-            </div>
-            <h3 class="feature-title">Role-Based Security</h3>
-            <p>Distinct portals for faculty and students secured via bcryptjs password hashing, JWT authorization, and server-side role validation.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-              </svg>
-            </div>
-            <h3 class="feature-title">MySQL 8.0 Architecture</h3>
-            <p>Relational database schema with versioned SQL migrations, parameterized SQL queries, and zero data corruption guarantee.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Syllabus Mapping Section -->
-    <section id="syllabus" class="features-section" style="background-color: var(--bg-secondary);">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">GSS302 Syllabus Coverage</h2>
-          <p>Concrete evidence of core web development concepts taught in laboratory modules.</p>
+          <span class="section-kicker">Academic Alignment · GSS302</span>
+          <h2 class="section-title">Structured Syllabus Mapping</h2>
+          <p class="section-lead">
+            Every classroom module maps directly to university learning objectives for structured semester tracking and practical evaluation.
+          </p>
         </div>
 
         <div class="syllabus-grid">
-          <div class="card" style="border-top:3px solid var(--primary);">
-            <div style="font-size:0.7rem;font-weight:800;color:var(--primary-light);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.35rem;">Module 01</div>
-            <h3 style="color:white;margin-bottom:0.75rem;font-size:1.15rem;">Semantic HTML5</h3>
-            <p>Semantic document architecture utilizing standard tags (<code style="color:#a5b4fc;">&lt;header&gt;</code>, <code style="color:#a5b4fc;">&lt;nav&gt;</code>, <code style="color:#a5b4fc;">&lt;main&gt;</code>, <code style="color:#a5b4fc;">&lt;section&gt;</code>, <code style="color:#a5b4fc;">&lt;article&gt;</code>, <code style="color:#a5b4fc;">&lt;footer&gt;</code>), accessible tables with <code style="color:#a5b4fc;">&lt;thead&gt;</code>/<code style="color:#a5b4fc;">&lt;tbody&gt;</code>, and standardized form elements.</p>
-          </div>
+          <article class="syllabus-card">
+            <span class="syllabus-module-label">Module 01 · Structure &amp; Accessibility</span>
+            <h3 style="color:#ffffff;margin-bottom:0.65rem;">Semantic Document Architecture</h3>
+            <p style="font-size:0.9rem;line-height:1.6;">
+              Accessible navigation landmarks, structured lecture schedules, clear tabular rosters, and validated academic enrollment forms built for clarity across assistive technologies.
+            </p>
+          </article>
 
-          <div class="card" style="border-top:3px solid var(--accent-violet);">
-            <div style="font-size:0.7rem;font-weight:800;color:#c084fc;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.35rem;">Module 02</div>
-            <h3 style="color:white;margin-bottom:0.75rem;font-size:1.15rem;">CSS3 Box Model &amp; Grid</h3>
-            <p>Custom CSS properties (variables), CSS Grid for metric cards, Flexbox for alignments, media queries for mobile-first responsiveness without external frameworks, and hover/focus pseudo-classes.</p>
-          </div>
+          <article class="syllabus-card">
+            <span class="syllabus-module-label">Module 02 · Adaptive Interface Systems</span>
+            <h3 style="color:#ffffff;margin-bottom:0.65rem;">Responsive Layouts &amp; Visual Hierarchy</h3>
+            <p style="font-size:0.9rem;line-height:1.6;">
+              Consistent multi-device grid layouts, balanced typography, accessible focus rings, and fluid portal navigation tailored for lecture halls, laptops, tablets, and phones.
+            </p>
+          </article>
 
-          <div class="card" style="border-top:3px solid var(--accent-emerald);">
-            <div style="font-size:0.7rem;font-weight:800;color:#34d399;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.35rem;">Module 03</div>
-            <h3 style="color:white;margin-bottom:0.75rem;font-size:1.15rem;">Vanilla JavaScript (ES6+)</h3>
-            <p>DOM manipulation via <code style="color:#a5b4fc;">document.querySelector</code>, safe string insertion via <code style="color:#a5b4fc;">textContent</code>, event listeners, array aggregations, and asynchronous REST fetch calls with JWT authorization headers.</p>
-          </div>
+          <article class="syllabus-card">
+            <span class="syllabus-module-label">Module 03 · Interactive Workflows</span>
+            <h3 style="color:#ffffff;margin-bottom:0.65rem;">Dynamic Engagement &amp; Data Insights</h3>
+            <p style="font-size:0.9rem;line-height:1.6;">
+              Real-time poll voting, safe text rendering for student Q&amp;A threads, role-aware dashboard views, and automated 75% attendance eligibility calculations.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Viva Evaluation Demo Accounts -->
-    <section id="demo" class="features-section">
+    <!-- ============================================================
+         LIVE INTERACTIVE DEMO (Preserved Viva Demo Accounts)
+         ============================================================ -->
+    <section id="demo" class="saas-section">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Faculty Viva Demonstration Accounts</h2>
-          <p>Click any pre-configured persona below for immediate 1-click evaluation access via authentic credentials.</p>
+          <span class="section-kicker">Interactive Product Walkthrough</span>
+          <h2 class="section-title">Experience the live platform in one click</h2>
+          <p class="section-lead">
+            Explore the full faculty command center or enrolled student experience using pre-configured demonstration personas.
+          </p>
         </div>
 
-        <div class="demo-grid" style="max-width:880px;margin:0 auto;">
-          <div class="demo-card" style="border-top:3px solid #6366f1;">
+        <div class="demo-grid">
+          <div class="demo-card">
             <div class="persona-avatar avatar-teacher">
-              <img 
-                src="/assets/img/avatar-rajesh-sharma.svg" 
-                alt="Dr. Rajesh Sharma" 
+              <img
+                src="/assets/img/avatar-rajesh-sharma.svg"
+                alt="Dr. Rajesh Sharma"
                 class="persona-avatar-img"
                 onload="const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='none';"
                 onerror="this.style.display='none'; const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='flex';"
               >
               <span class="persona-avatar-fallback" style="display:none;">RS</span>
             </div>
-            <span class="persona-role-badge" style="background:rgba(99,102,241,0.15);color:#a5b4fc;border:1px solid rgba(99,102,241,0.3);">Faculty Member</span>
-            <h4 style="color:white;margin-bottom:0.25rem;font-size:1.05rem;">Dr. Rajesh Sharma</h4>
-            <p style="font-size:0.75rem;margin-bottom:0.75rem;color:var(--text-dim);">AI &amp; Deep Learning Lead</p>
-            <button class="btn btn-primary btn-sm" style="width:100%;" data-demo-role="teacher">Launch Faculty Portal</button>
-            <span class="demo-credential-pill">rajesh.sharma@college.edu • Password@123</span>
+            <span class="persona-role-meta" style="color:#a5b4fc;">Faculty Command Center</span>
+            <h3 style="color:#ffffff;margin-bottom:0.25rem;font-size:1.05rem;">Dr. Rajesh Sharma</h3>
+            <p style="font-size:0.8125rem;margin-bottom:1rem;color:var(--text-dim);">AI &amp; Deep Learning Lead</p>
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-demo-role="teacher">Launch Faculty Portal</button>
+            <span class="demo-credential-text">rajesh.sharma@college.edu</span>
           </div>
 
-          <div class="demo-card" style="border-top:3px solid #10b981;">
+          <div class="demo-card">
             <div class="persona-avatar avatar-student1">
-              <img 
-                src="/assets/img/avatar-priya-patel.svg" 
-                alt="Priya Patel" 
+              <img
+                src="/assets/img/avatar-priya-patel.svg"
+                alt="Priya Patel"
                 class="persona-avatar-img"
                 onload="const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='none';"
                 onerror="this.style.display='none'; const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='flex';"
               >
               <span class="persona-avatar-fallback" style="display:none;">PP</span>
             </div>
-            <span class="persona-role-badge" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);">Student (High Attendance)</span>
-            <h4 style="color:white;margin-bottom:0.25rem;font-size:1.05rem;">Priya Patel</h4>
-            <p style="font-size:0.75rem;margin-bottom:0.75rem;color:var(--text-dim);">Roll: 21BCSE104 • Attendance: &gt;90%</p>
-            <button class="btn btn-secondary btn-sm" style="width:100%;" data-demo-role="student1">Launch Student Portal</button>
-            <span class="demo-credential-pill">priya.patel@student.edu • Password@123</span>
+            <span class="persona-role-meta" style="color:#34d399;">Student Portal · High Standing</span>
+            <h3 style="color:#ffffff;margin-bottom:0.25rem;font-size:1.05rem;">Priya Patel</h3>
+            <p style="font-size:0.8125rem;margin-bottom:1rem;color:var(--text-dim);">Roll 21BCSE104 · Attendance &gt;90%</p>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-demo-role="student1">Launch Student Portal</button>
+            <span class="demo-credential-text">priya.patel@student.edu</span>
           </div>
 
-          <div class="demo-card" style="border-top:3px solid #38bdf8;">
+          <div class="demo-card">
             <div class="persona-avatar avatar-student2">
-              <img 
-                src="/assets/img/avatar-rahul-verma.svg" 
-                alt="Rahul Verma" 
+              <img
+                src="/assets/img/avatar-rahul-verma.svg"
+                alt="Rahul Verma"
                 class="persona-avatar-img"
                 onload="const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='none';"
                 onerror="this.style.display='none'; const fb=this.parentElement.querySelector('.persona-avatar-fallback'); if(fb) fb.style.display='flex';"
               >
               <span class="persona-avatar-fallback" style="display:none;">RV</span>
             </div>
-            <span class="persona-role-badge" style="background:rgba(56,189,248,0.15);color:#7dd3fc;border:1px solid rgba(56,189,248,0.3);">Student (Enrolled)</span>
-            <h4 style="color:white;margin-bottom:0.25rem;font-size:1.05rem;">Rahul Verma</h4>
-            <p style="font-size:0.75rem;margin-bottom:0.75rem;color:var(--text-dim);">Roll: 21BCSE142 • Regular Enrolled</p>
-            <button class="btn btn-secondary btn-sm" style="width:100%;" data-demo-role="student2">Launch Student Portal</button>
-            <span class="demo-credential-pill">rahul.verma@student.edu • Password@123</span>
+            <span class="persona-role-meta" style="color:#60a5fa;">Student Portal · Enrolled</span>
+            <h3 style="color:#ffffff;margin-bottom:0.25rem;font-size:1.05rem;">Rahul Verma</h3>
+            <p style="font-size:0.8125rem;margin-bottom:1rem;color:var(--text-dim);">Roll 21BCSE142 · Regular Cohort</p>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-demo-role="student2">Launch Student Portal</button>
+            <span class="demo-credential-text">rahul.verma@student.edu</span>
           </div>
         </div>
-        <p style="text-align:center;font-size:0.75rem;color:var(--text-dim);margin-top:1.25rem;">
-          Verified Authentication: Both one-click portal launch and manual credential login use the authentic Express <code style="color:#a5b4fc;">/api/auth/login</code> verification flow with bcrypt password hashing.
+        <p style="text-align:center;font-size:0.78rem;color:var(--text-dim);margin-top:1.35rem;">
+          Authorized academic demonstration access — launches a live authenticated session directly without displaying account passwords.
         </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT SECTION & CONVERSION BANNER
+         ============================================================ -->
+    <section id="about" class="saas-section alt-surface" style="border-bottom:none;">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <span class="section-kicker">About ClassPulse</span>
+            <h2 class="section-title" style="margin-bottom:1rem;">Designed for modern universities and active classrooms</h2>
+            <p style="font-size:0.98rem;line-height:1.7;margin-bottom:1rem;">
+              ClassPulse bridges the gap between lecture delivery and measurable student understanding. Instead of relying on disconnected spreadsheets and paper roll calls, institutions gain one unified workspace where attendance, live polls, and student questions strengthen every lecture.
+            </p>
+            <p style="font-size:0.95rem;line-height:1.7;">
+              Role-based portals keep faculty workflows focused and student experiences distraction-free, helping academic teams support learners proactively throughout the semester.
+            </p>
+          </div>
+
+          <div class="about-highlights">
+            <div class="about-stat-box">
+              <div class="about-stat-value">2 Portals</div>
+              <div class="about-stat-label">Dedicated experiences for faculty and enrolled students</div>
+            </div>
+            <div class="about-stat-box">
+              <div class="about-stat-value">75% Rule</div>
+              <div class="about-stat-label">Automated university attendance eligibility alerts</div>
+            </div>
+            <div class="about-stat-box">
+              <div class="about-stat-value">Live Polls</div>
+              <div class="about-stat-label">Instant concept checks with one-vote enforcement</div>
+            </div>
+            <div class="about-stat-box">
+              <div class="about-stat-value">Q&amp;A Hub</div>
+              <div class="about-stat-label">Structured student doubts with faculty resolution logs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <div style="max-width:560px;">
+            <h2 style="font-size:1.6rem;color:#ffffff;margin-bottom:0.45rem;">Ready to modernize your classroom experience?</h2>
+            <p style="font-size:0.95rem;color:var(--text-secondary);">
+              Enroll as a student or sign in to the faculty command center to explore live sessions right away.
+            </p>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="/register.html" class="btn btn-primary btn-lg">Get Started</a>
+            <a href="/login.html" class="btn btn-secondary btn-lg">Sign In</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Quiet SaaS Footer -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-content">
+      <div class="footer-grid">
         <div>
-          <span style="font-weight:700;color:white;font-size:1.1rem;">ClassPulse</span>
-          <p style="margin-top:0.25rem;">Real-Time Classroom Engagement &amp; Learning Analytics System</p>
+          <a href="#home" class="brand-logo" style="margin-bottom:0.85rem;">
+            <span class="brand-icon" aria-hidden="true">CP</span>
+            <span class="brand-text">ClassPulse</span>
+          </a>
+          <p style="font-size:0.875rem;line-height:1.6;max-width:32ch;">
+            Real-time classroom engagement, smart attendance management, and learning analytics for higher education.
+          </p>
         </div>
+
         <div>
-          <span style="font-weight:600;color:white;display:block;margin-bottom:0.5rem;">Course Information</span>
-          <p>GSS302: Web Development Fundamentals (HTML, CSS and JavaScript)</p>
-          <p>B.Tech Computer Science &amp; Engineering</p>
+          <span class="footer-heading">Platform</span>
+          <ul class="footer-list">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#analytics">Analytics</a></li>
+            <li><a href="#syllabus">Syllabus Mapping</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="footer-heading">Portals</span>
+          <ul class="footer-list">
+            <li><a href="/login.html">Sign In</a></li>
+            <li><a href="/register.html">Student Enrollment</a></li>
+            <li><a href="/teacher-dashboard.html">Faculty Portal</a></li>
+            <li><a href="/student-dashboard.html">Student Portal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="footer-heading">Resources</span>
+          <ul class="footer-list">
+            <li><a href="#demo">Live Demo Accounts</a></li>
+            <li><a href="/attendance.html">Attendance Roster</a></li>
+            <li><a href="/polls.html">Interactive Polls</a></li>
+            <li><a href="/doubts.html">Doubts &amp; Q&amp;A</a></li>
+          </ul>
         </div>
       </div>
+
       <div class="footer-copy">
-        <p>&copy; 2026 ClassPulse Project. Designed for University Semester Evaluation.</p>
+        <span>&copy; 2026 ClassPulse. All rights reserved.</span>
+        <span>Higher Education Engagement &amp; Learning Analytics</span>
       </div>
     </div>
   </footer>
 
   <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/landing.js"></script>
 </body>
 </html>

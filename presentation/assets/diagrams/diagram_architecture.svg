@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1224"/>
+      <stop offset="100%" stop-color="#0E172E"/>
+    </linearGradient>
+    <linearGradient id="gradIndigo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E294B"/>
+      <stop offset="100%" stop-color="#131C36"/>
+    </linearGradient>
+    <linearGradient id="gradPurple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#271E4B"/>
+      <stop offset="100%" stop-color="#181333"/>
+    </linearGradient>
+    <linearGradient id="gradCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#122B42"/>
+      <stop offset="100%" stop-color="#0E1E33"/>
+    </linearGradient>
+    <linearGradient id="gradEmerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10322E"/>
+      <stop offset="100%" stop-color="#0B2223"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="490" rx="16" fill="url(#bg)" stroke="#1E2D52" stroke-width="1.5"/>
+
+  <!-- Top Flow Band Header -->
+  <text x="32" y="34" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#818CF8" letter-spacing="1.6">REQUEST / RESPONSE DATA FLOW (REST OVER HTTP/HTTPS + JWT BEARER AUTH)</text>
+
+  <!-- TIER 1: USERS -->
+  <g transform="translate(26, 62)">
+    <rect width="174" height="320" rx="12" fill="url(#gradCyan)" stroke="#38BDF8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="174" height="34" rx="12" fill="#0EA5E9" fill-opacity="0.18"/>
+    <text x="87" y="22" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#7DD3FC">1. CLIENT ROLES</text>
+
+    <rect x="14" y="52" width="146" height="106" rx="10" fill="#0B1426" stroke="#2563EB" stroke-width="1.2"/>
+    <text x="87" y="76" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Faculty</text>
+    <text x="87" y="96" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#94A3B8">Sessions &amp; Courses</text>
+    <text x="87" y="114" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#94A3B8">Attendance &amp; Polls</text>
+    <text x="87" y="132" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#94A3B8">Doubts &amp; Analytics</text>
+
+    <rect x="14" y="176" width="146" height="114" rx="10" fill="#0B1426" stroke="#10B981" stroke-width="1.2"/>
+    <text x="87" y="200" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Students</text>
+    <text x="87" y="220" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#94A3B8">Self-Enrollment</text>
+    <text x="87" y="238" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#94A3B8">75% Eligibility View</text>
+    <text x="87" y="256" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#94A3B8">Poll Voting &amp; Doubts</text>
+    <text x="87" y="274" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#94A3B8">Profile Management</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="202" y1="222" x2="236" y2="222" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- TIER 2: FRONTEND -->
+  <g transform="translate(242, 62)">
+    <rect width="194" height="320" rx="12" fill="url(#gradIndigo)" stroke="#6366F1" stroke-width="1.5"/>
+    <rect x="0" y="0" width="194" height="34" rx="12" fill="#6366F1" fill-opacity="0.22"/>
+    <text x="97" y="22" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#A5B4FC">2. FRONTEND LAYER</text>
+
+    <text x="97" y="56" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#E2E8F0">HTML5 · CSS3 · Vanilla ES6</text>
+
+    <rect x="14" y="72" width="166" height="50" rx="8" fill="#0B1328" stroke="#334155"/>
+    <text x="97" y="93" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">9 Modular HTML Pages</text>
+    <text x="97" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94A3B8">index · login · dashboards</text>
+
+    <rect x="14" y="134" width="166" height="50" rx="8" fill="#0B1328" stroke="#334155"/>
+    <text x="97" y="155" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">7 ES6 Client Modules</text>
+    <text x="97" y="173" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94A3B8">app · auth · polls · doubts</text>
+
+    <rect x="14" y="196" width="166" height="50" rx="8" fill="#0B1328" stroke="#334155"/>
+    <text x="97" y="217" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Responsive CSS System</text>
+    <text x="97" y="235" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94A3B8">styles · dashboard · mobile</text>
+
+    <rect x="14" y="258" width="166" height="46" rx="8" fill="#172554" stroke="#6366F1" stroke-width="1"/>
+    <text x="97" y="278" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" font-weight="700" fill="#C7D2FE">Fetch API + LocalStorage</text>
+    <text x="97" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#93C5FD">Bearer JWT · Safe Escaping</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="438" y1="222" x2="474" y2="222" stroke="#A78BFA" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+  <text x="456" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#C4B5FD">JSON</text>
+
+  <!-- TIER 3: EXPRESS API + AUTH -->
+  <g transform="translate(480, 62)">
+    <rect width="236" height="320" rx="12" fill="url(#gradPurple)" stroke="#8B5CF6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="236" height="34" rx="12" fill="#8B5CF6" fill-opacity="0.22"/>
+    <text x="118" y="22" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#DDD6FE">3. BACKEND &amp; API LAYER</text>
+
+    <text x="118" y="55" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#E2E8F0">Node.js · Express.js v4.21</text>
+
+    <!-- Security Middleware Box -->
+    <rect x="14" y="68" width="208" height="72" rx="8" fill="#1D1438" stroke="#A78BFA" stroke-width="1.2"/>
+    <text x="118" y="88" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">4. Auth &amp; Security Gate</text>
+    <text x="118" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#C4B5FD">JWT Verify · bcryptjs · RBAC</text>
+    <text x="118" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94A3B8">CORS · Error Handler · Headers</text>
+
+    <!-- REST Routes Grid -->
+    <rect x="14" y="152" width="208" height="152" rx="8" fill="#0B1328" stroke="#3B2F63"/>
+    <text x="118" y="172" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#DDD6FE">8 REST Route Modules</text>
+    <text x="26" y="196" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">/api/auth</text>
+    <text x="126" y="196" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">/api/sessions</text>
+    <text x="26" y="220" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">/api/attendance</text>
+    <text x="126" y="220" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">/api/polls</text>
+    <text x="26" y="244" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">/api/doubts</text>
+    <text x="126" y="244" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">/api/quizzes</text>
+    <text x="26" y="268" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">/api/analytics</text>
+    <text x="126" y="268" font-family="JetBrains Mono, monospace" font-size="10" fill="#E2E8F0">/api/health</text>
+    <text x="118" y="293" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="9.5" fill="#94A3B8">MVC Controllers + Input Validation</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 (Data Service) -->
+  <line x1="718" y1="222" x2="752" y2="222" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+
+  <!-- TIER 4: DATA SERVICE -->
+  <g transform="translate(758, 114)">
+    <rect width="174" height="216" rx="12" fill="#111C35" stroke="#475569" stroke-width="1.5"/>
+    <rect x="0" y="0" width="174" height="32" rx="12" fill="#334155" fill-opacity="0.55"/>
+    <text x="87" y="21" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#F1F5F9">DATA SERVICE</text>
+    <text x="87" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#93C5FD">dataService.js</text>
+    <text x="87" y="84" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#CBD5E1">Parameterized SQL</text>
+    <text x="87" y="104" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#CBD5E1">Batch Transactions</text>
+    <text x="87" y="124" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#CBD5E1">75% Risk Engine</text>
+    <text x="87" y="144" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#CBD5E1">Health Probe Switch</text>
+    <rect x="16" y="164" width="142" height="36" rx="7" fill="#0B1326" stroke="#38BDF8" stroke-width="1"/>
+    <text x="87" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#7DD3FC">isDbConnected()</text>
+  </g>
+
+  <!-- Arrows from Data Service to MySQL (top) and Fallback (bottom) -->
+  <path d="M 932 186 L 966 152" stroke="#34D399" stroke-width="2.2" fill="none" marker-end="url(#arrowEmerald)"/>
+  <path d="M 932 258 L 966 306" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5,4" fill="none" marker-end="url(#arrowAmber)"/>
+
+  <!-- TIER 5A: MYSQL 8.0 -->
+  <g transform="translate(972, 62)">
+    <rect width="202" height="196" rx="12" fill="url(#gradEmerald)" stroke="#10B981" stroke-width="1.6"/>
+    <rect x="0" y="0" width="202" height="34" rx="12" fill="#10B981" fill-opacity="0.22"/>
+    <text x="101" y="22" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#6EE7B7">5. MYSQL 8.0 DB</text>
+
+    <text x="101" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">mysql2/promise Pool</text>
+    <text x="101" y="78" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#D1FAE5">9 InnoDB Tables</text>
+    <text x="101" y="98" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#D1FAE5">Foreign Keys + Cascade</text>
+    <text x="101" y="118" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#D1FAE5">UNIQUE Integrity Keys</text>
+    <text x="101" y="138" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#D1FAE5">UTF8MB4 · JSON Columns</text>
+    <rect x="16" y="154" width="170" height="28" rx="6" fill="#064E3B" stroke="#34D399"/>
+    <text x="101" y="172" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="9.5" font-weight="700" fill="#A7F3D0">PRIMARY PRODUCTION STORE</text>
+  </g>
+
+  <!-- TIER 5B: STANDALONE FALLBACK -->
+  <g transform="translate(972, 274)">
+    <rect width="202" height="108" rx="12" fill="#231B0E" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <text x="101" y="26" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#FCD34D">STANDALONE FALLBACK</text>
+    <text x="101" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#FDE68A">classpulseStore.js</text>
+    <text x="101" y="68" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10" fill="#CBD5E1">Active when MySQL host is</text>
+    <text x="101" y="84" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10" fill="#CBD5E1">unconfigured (Cloud Preview)</text>
+  </g>
+
+  <!-- Bottom Architecture Verification Strip -->
+  <rect x="26" y="408" width="1148" height="58" rx="10" fill="#091020" stroke="#1E2D52"/>
+  <text x="48" y="432" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#818CF8">VERIFIED COMMUNICATION MODEL:</text>
+  <text x="278" y="432" font-family="Noto Sans, sans-serif" font-size="11" fill="#E2E8F0">Stateless REST API over HTTP/HTTPS (JSON payloads) + Bearer JWT Authorization header.</text>
+  <text x="48" y="452" font-family="Noto Sans, sans-serif" font-size="10.5" fill="#94A3B8">Static frontend served directly by Express (server.js) on Port 3000 with Vercel serverless adapter (api/index.js) and zero WebSocket/Socket.IO dependencies.</text>
+</svg>

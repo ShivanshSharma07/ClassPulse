@@ -1,7 +1,13 @@
 /**
- * ClassPulse — Doubts & Discussion Controller (Vanilla JS)
- * Course: GSS302 Web Development Fundamentals (Safe DOM textContent, Filtering)
+ * ClassPulse — Doubts & Discussion Controller (Vanilla ES6+)
+ * Safe textContent DOM rendering, search, student "My Questions" filter, and live Socket.IO updates.
  */
+
+let allLoadedDoubts = [];
+let activeDoubtFilter = 'all';
+let doubtSearchQuery = '';
+let activeDoubtSessionId = null;
+let doubtSocket = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
   const user = getCurrentUser();
@@ -12,12 +18,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const isTeacher = user.role === 'teacher';
   const sessionSelect = document.getElementById('doubt-session-select');
-  const doubtsContainer = document.getElementById('doubts-container');
   const askForm = document.getElementById('ask-doubt-form');
   const askBox = document.getElementById('student-ask-doubt-box');
+  const myFilterBtn = document.getElementById('my-doubts-filter-btn');
 
   if (askBox) {
     askBox.style.display = isTeacher ? 'none' : 'block';
+  }
+  if (myFilterBtn && !isTeacher) {
+    myFilterBtn.style.display = 'inline-block';
   }
 
   const overviewLink = document.getElementById('overview-link');
@@ -25,49 +34,84 @@ document.addEventListener('DOMContentLoaded', async () => {
     overviewLink.href = isTeacher ? '/teacher-dashboard.html' : '/student-dashboard.html';
   }
 
-  // Load Sessions
   const sessRes = await apiFetch('/sessions');
   const sessions = sessRes.sessions || [];
 
   if (sessionSelect) {
     sessionSelect.innerHTML = '';
-    sessions.forEach((s) => {
+    if (sessions.length === 0) {
       const opt = document.createElement('option');
-      opt.value = s.id;
-      opt.textContent = `[${s.course_code}] ${s.title}`;
+      opt.value = '';
+      opt.textContent = 'No lecture sessions available';
       sessionSelect.appendChild(opt);
-    });
+    } else {
+      sessions.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = `[${s.course_code}] ${s.title}`;
+        sessionSelect.appendChild(opt);
+      });
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const paramSessId = urlParams.get('session');
-    if (paramSessId) {
-      sessionSelect.value = paramSessId;
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramSessId = urlParams.get('session');
+      if (paramSessId && sessions.some((s) => String(s.id) === String(paramSessId))) {
+        sessionSelect.value = paramSessId;
+      }
     }
 
     sessionSelect.addEventListener('change', () => {
-      loadDoubts(sessionSelect.value);
+      if (sessionSelect.value) {
+        activeDoubtSessionId = sessionSelect.value;
+        if (doubtSocket) doubtSocket.joinSession(activeDoubtSessionId);
+        loadDoubts(activeDoubtSessionId);
+      }
     });
   }
 
   if (sessions.length > 0) {
-    const initialId = sessionSelect ? sessionSelect.value : sessions[0].id;
-    loadDoubts(initialId);
+    activeDoubtSessionId = sessionSelect ? sessionSelect.value : sessions[0].id;
+    await loadDoubts(activeDoubtSessionId);
+  } else {
+    const container = document.getElementById('doubts-container');
+    if (container) {
+      container.innerHTML =
+        '<div class="card empty-state"><h4>No sessions available</h4><p>Questions will appear once a classroom session is scheduled.</p></div>';
+    }
   }
 
-  // Filter Buttons
-  let currentFilter = 'all';
+  // Real-time Socket.IO Sync for Doubts & Faculty Replies
+  const handleDoubtRealtime = (payload) => {
+    if (!activeDoubtSessionId) return;
+    if (!payload || !payload.sessionId || String(payload.sessionId) === String(activeDoubtSessionId)) {
+      loadDoubts(activeDoubtSessionId, true);
+    }
+  };
+
+  doubtSocket = connectRealtime(activeDoubtSessionId, {
+    'doubt:created': handleDoubtRealtime,
+    'doubt:resolved': handleDoubtRealtime,
+  });
+
+  // Search Box
+  const searchInput = document.getElementById('doubt-search-input');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      doubtSearchQuery = e.target.value.trim().toLowerCase();
+      applyDoubtFilter();
+    });
+  }
+
+  // Segmented Filter Buttons
   document.querySelectorAll('[data-doubt-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-doubt-filter]').forEach((b) => b.classList.remove('btn-primary'));
-      document.querySelectorAll('[data-doubt-filter]').forEach((b) => b.classList.add('btn-secondary'));
-      btn.classList.remove('btn-secondary');
-      btn.classList.add('btn-primary');
-      currentFilter = btn.getAttribute('data-doubt-filter');
-      filterDoubts(currentFilter);
+      document.querySelectorAll('[data-doubt-filter]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeDoubtFilter = btn.getAttribute('data-doubt-filter') || 'all';
+      applyDoubtFilter();
     });
   });
 
-  // Student Post Doubt Form
+  // Student Submit Doubt Form
   if (askForm) {
     askForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -79,16 +123,29 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
 
-      const sessionId = sessionSelect ? sessionSelect.value : sessions[0].id;
+      const sessionId = sessionSelect ? sessionSelect.value : '';
+      if (!sessionId) {
+        showToast('Please select a lecture session first.', 'error');
+        return;
+      }
+
+      const submitBtn = askForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Posting...';
+
       const res = await apiFetch(`/doubts/session/${sessionId}`, {
         method: 'POST',
         body: JSON.stringify({ question }),
       });
 
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+
       if (res.success) {
-        showToast('Your question has been sent to faculty!', 'success');
+        showToast('Your question has been sent to faculty.', 'success');
         questionInput.value = '';
-        loadDoubts(sessionId);
+        await loadDoubts(sessionId);
       } else {
         showToast(res.error || 'Failed to submit doubt', 'error');
       }
@@ -96,32 +153,46 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
-let allLoadedDoubts = [];
-
-async function loadDoubts(sessionId) {
+async function loadDoubts(sessionId, silent = false) {
   const container = document.getElementById('doubts-container');
   if (!container) return;
 
-  container.innerHTML = '<p class="text-dim text-center py-4">Loading questions...</p>';
+  if (!silent) {
+    container.innerHTML = '<div class="card empty-state"><p>Loading lecture questions...</p></div>';
+  }
 
   const res = await apiFetch(`/doubts/session/${sessionId}`);
   if (!res.success) {
-    container.innerHTML = `<p style="color:#fb7185;text-align:center;">${res.error || 'Failed to load doubts'}</p>`;
+    container.innerHTML = `<div class="card empty-state"><p style="color:#fb7185;">${escapeHtml(
+      res.error || 'Failed to load doubts'
+    )}</p></div>`;
     return;
   }
 
   allLoadedDoubts = res.doubts || [];
-  renderDoubtsList(allLoadedDoubts);
+  applyDoubtFilter();
 }
 
-function filterDoubts(status) {
-  if (status === 'all') {
-    renderDoubtsList(allLoadedDoubts);
-  } else if (status === 'resolved') {
-    renderDoubtsList(allLoadedDoubts.filter((d) => d.is_resolved));
-  } else if (status === 'pending') {
-    renderDoubtsList(allLoadedDoubts.filter((d) => !d.is_resolved));
+function applyDoubtFilter() {
+  const user = getCurrentUser();
+  let list = allLoadedDoubts.slice();
+
+  if (activeDoubtFilter === 'resolved') {
+    list = list.filter((d) => d.is_resolved);
+  } else if (activeDoubtFilter === 'pending') {
+    list = list.filter((d) => !d.is_resolved);
+  } else if (activeDoubtFilter === 'mine' && user) {
+    list = list.filter((d) => Number(d.student_id) === Number(user.id));
   }
+
+  if (doubtSearchQuery) {
+    list = list.filter((d) => {
+      const hay = `${d.question || ''} ${d.answer || ''} ${d.student_name || ''}`.toLowerCase();
+      return hay.includes(doubtSearchQuery);
+    });
+  }
+
+  renderDoubtsList(list);
 }
 
 function renderDoubtsList(doubts) {
@@ -134,12 +205,20 @@ function renderDoubtsList(doubts) {
   container.innerHTML = '';
 
   if (doubts.length === 0) {
-    container.innerHTML = `
-      <div class="card text-center" style="padding:2.5rem 1rem;">
-        <h4 style="color:white;margin-bottom:0.5rem;">No questions in this section</h4>
-        <p class="text-dim">Post the first question or select another filter.</p>
-      </div>
-    `;
+    const empty = document.createElement('div');
+    empty.className = 'card empty-state';
+    const h4 = document.createElement('h4');
+    h4.textContent = 'No questions in this view';
+    const p = document.createElement('p');
+    p.textContent =
+      doubtSearchQuery
+        ? 'No questions match your search query.'
+        : activeDoubtFilter === 'all'
+        ? 'No questions have been posted for this session yet.'
+        : 'Switch the status filter to view other questions.';
+    empty.appendChild(h4);
+    empty.appendChild(p);
+    container.appendChild(empty);
     return;
   }
 
@@ -147,19 +226,34 @@ function renderDoubtsList(doubts) {
     const card = document.createElement('div');
     card.className = 'doubt-card';
 
-    // Safe DOM construction (GSS302 textContent standard)
     const header = document.createElement('div');
     header.className = 'doubt-header';
+
+    const authorGroup = document.createElement('div');
+    authorGroup.className = 'doubt-author-group';
 
     const authorSpan = document.createElement('span');
     authorSpan.className = 'doubt-author';
     authorSpan.textContent = doubt.student_name || 'Student';
 
+    const sep = document.createElement('span');
+    sep.style.color = 'var(--text-dim)';
+    sep.setAttribute('aria-hidden', 'true');
+    sep.textContent = '·';
+
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'doubt-time';
+    timeSpan.textContent = formatDateTime(doubt.created_at);
+
+    authorGroup.appendChild(authorSpan);
+    authorGroup.appendChild(sep);
+    authorGroup.appendChild(timeSpan);
+
     const statusBadge = document.createElement('span');
     statusBadge.className = doubt.is_resolved ? 'badge badge-present' : 'badge badge-late';
     statusBadge.textContent = doubt.is_resolved ? 'Resolved' : 'Pending Response';
 
-    header.appendChild(authorSpan);
+    header.appendChild(authorGroup);
     header.appendChild(statusBadge);
 
     const questionP = document.createElement('p');
@@ -169,14 +263,15 @@ function renderDoubtsList(doubts) {
     card.appendChild(header);
     card.appendChild(questionP);
 
-    // Faculty Answer Box
     if (doubt.answer) {
       const answerBox = document.createElement('div');
       answerBox.className = 'doubt-answer-box';
 
       const title = document.createElement('div');
       title.className = 'doubt-answer-title';
-      title.textContent = 'Faculty Official Explanation:';
+      title.textContent = doubt.resolved_at
+        ? `Faculty Response · ${formatDateTime(doubt.resolved_at)}`
+        : 'Faculty Response';
 
       const answerP = document.createElement('p');
       answerP.style.color = '#e2e8f0';
@@ -187,36 +282,37 @@ function renderDoubtsList(doubts) {
       card.appendChild(answerBox);
     }
 
-    // Teacher Answer Form
     if (isTeacher && !doubt.is_resolved) {
       const answerAction = document.createElement('div');
-      answerAction.style.cssText = 'margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border-subtle);';
+      answerAction.style.cssText =
+        'margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border-subtle);';
 
       const answerBtn = document.createElement('button');
-      answerBtn.className = 'btn btn-outline btn-sm';
-      answerBtn.textContent = '+ Provide Answer & Resolve';
+      answerBtn.type = 'button';
+      answerBtn.className = 'btn btn-outline btn-xs';
+      answerBtn.textContent = 'Provide Answer & Resolve';
 
       const answerForm = document.createElement('form');
       answerForm.style.display = 'none';
-      answerForm.style.marginTop = '0.5rem';
+      answerForm.style.marginTop = '0.6rem';
 
       const textarea = document.createElement('textarea');
       textarea.className = 'form-textarea';
       textarea.rows = 2;
-      textarea.placeholder = 'Type authoritative faculty response...';
+      textarea.placeholder = 'Write the official faculty explanation...';
       textarea.required = true;
 
       const actionsDiv = document.createElement('div');
-      actionsDiv.style.cssText = 'display:flex;justify-content:flex-end;gap:6px;margin-top:6px;';
+      actionsDiv.style.cssText = 'display:flex;justify-content:flex-end;gap:8px;margin-top:8px;';
 
       const cancelBtn = document.createElement('button');
       cancelBtn.type = 'button';
-      cancelBtn.className = 'btn btn-secondary btn-sm';
+      cancelBtn.className = 'btn btn-secondary btn-xs';
       cancelBtn.textContent = 'Cancel';
 
       const submitBtn = document.createElement('button');
       submitBtn.type = 'submit';
-      submitBtn.className = 'btn btn-primary btn-sm';
+      submitBtn.className = 'btn btn-primary btn-xs';
       submitBtn.textContent = 'Submit Answer';
 
       actionsDiv.appendChild(cancelBtn);
@@ -227,6 +323,7 @@ function renderDoubtsList(doubts) {
       answerBtn.addEventListener('click', () => {
         answerBtn.style.display = 'none';
         answerForm.style.display = 'block';
+        textarea.focus();
       });
 
       cancelBtn.addEventListener('click', () => {
@@ -239,15 +336,21 @@ function renderDoubtsList(doubts) {
         const text = textarea.value.trim();
         if (!text) return;
 
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving...';
+
         const res = await apiFetch(`/doubts/${doubt.id}/resolve`, {
           method: 'PATCH',
           body: JSON.stringify({ answer: text }),
         });
 
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Answer';
+
         if (res.success) {
-          showToast('Answer recorded and doubt marked as resolved!', 'success');
+          showToast('Answer recorded and doubt marked as resolved.', 'success');
           const sessionSelect = document.getElementById('doubt-session-select');
-          loadDoubts(sessionSelect ? sessionSelect.value : doubt.session_id);
+          await loadDoubts(sessionSelect ? sessionSelect.value : doubt.session_id);
         } else {
           showToast(res.error || 'Failed to resolve doubt', 'error');
         }
